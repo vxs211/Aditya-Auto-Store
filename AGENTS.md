@@ -160,3 +160,7 @@ Do not add tests, test files, runners, dependencies, or scripts unless the user 
 Default to none. A comment is one line stating a hidden constraint, an upstream workaround, a non-obvious invariant, or a cross-system quirk, and survives only if an agent would otherwise break behavior. Never restate names, narrate code, reference current work or PRs, add banners, leave a `TODO` without `TODO(handle): reason`, or write multi-line prose. Keep tooling directives and generated or license headers.
 
 <!-- END:vercel-shop-style -->
+
+## Orchestration
+
+Claude supervises, Codex executes. Follow `ORCHESTRATION.md`, `TASKS.md`, `REPORT.md`, and `CODEX_ADVISOR.md`.

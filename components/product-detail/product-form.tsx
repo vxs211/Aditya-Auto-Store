@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { ProductInfoOptions } from "@/components/product-detail/product-info";
 import { ProductPrice } from "@/components/product-detail/product-price";
+import { StockIndicator, TrustChips } from "@/components/product-detail/trust-chips";
 import { buildProductUrl } from "@/lib/product";
 import { ProductProvider, useProduct } from "@/lib/product/client";
 import type {
@@ -61,6 +62,17 @@ export function ProductFormOptions({ handle }: ProductFormOptionsProps) {
     }),
   }));
   return <ProductInfoOptions options={optionGroups} onSelectValue={selectOption} />;
+}
+
+// Stock follows the selected variant, so a sold-out choice never reads "In stock".
+export function ProductFormStock({ fallbackAvailable }: { fallbackAvailable: boolean }) {
+  const { selectedVariant } = useProduct();
+  return (
+    <div className="mt-5 grid gap-4">
+      <StockIndicator availableForSale={selectedVariant?.availableForSale ?? fallbackAvailable} />
+      <TrustChips />
+    </div>
+  );
 }
 
 export function ProductFormPrice({

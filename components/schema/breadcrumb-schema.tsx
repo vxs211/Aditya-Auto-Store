@@ -1,4 +1,5 @@
 import { shopConfig } from "@/lib/config";
+import { jsonLd } from "@/lib/seo/json-ld";
 
 interface BreadcrumbSchemaItem {
   name: string;
@@ -24,5 +25,5 @@ export function BreadcrumbSchema({ items }: { items: BreadcrumbSchemaItem[] }) {
     })),
   };
 
-  return <script type="application/ld+json">{JSON.stringify(schema)}</script>;
+  return <script type="application/ld+json">{jsonLd(schema)}</script>;
 }

@@ -31,17 +31,29 @@ export function RichTextPage({ body, title }: RichTextPageProps) {
 
 export function RichTextPageSkeleton() {
   return (
-    <Page aria-busy="true">
-      <Container className="max-w-2xl">
-        <div className="grid gap-5">
-          <Skeleton className="h-10 w-3/4" />
-          <div className="grid gap-2.5">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-5/6" />
+    <Page aria-busy="true" className="pt-0 md:pt-0">
+      <section className="bg-white pt-12 pb-8 sm:pt-16 sm:pb-10 lg:pt-24 lg:pb-12">
+        <Container className="grid justify-items-center gap-3">
+          <Skeleton className="h-10 w-3/5 max-w-md" />
+        </Container>
+      </section>
+      <section className="bg-white pb-12 sm:pb-16 lg:pb-24">
+        <Container className="max-w-3xl">
+          <div className="grid gap-5 rounded-2xl bg-white p-6 shadow-card sm:p-10">
+            <Skeleton className="h-7 w-2/5" />
+            <div className="grid gap-2.5">
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-5/6" />
+            </div>
+            <Skeleton className="h-7 w-1/3" />
+            <div className="grid gap-2.5">
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-4/5" />
+            </div>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </section>
     </Page>
   );
 }

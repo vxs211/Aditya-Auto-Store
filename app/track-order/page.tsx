@@ -12,7 +12,6 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { shopConfig } from "@/lib/config";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
 
-
 const TITLE = "Track your order";
 const DESCRIPTION =
   "Ask Aditya Auto Accessories where your scooter accessories order is. Send your order number and we will reply with its status.";
@@ -29,23 +28,31 @@ export const metadata: Metadata = {
   }),
 };
 
-const STEPS = [
-  {
-    body: "It is in your order confirmation, and looks like #1001.",
-    icon: SearchIcon,
-    title: "Find your order number",
-  },
-  {
-    body: "Enter it above. WhatsApp opens with the message already written.",
-    icon: PremiumChatIcon,
-    title: "Send it to us",
-  },
-  {
-    body: "We will reply with where your order is. We are available Monday to Saturday, 10:00am to 6:00pm.",
-    icon: PremiumTruckIcon,
-    title: "We reply with the status",
-  },
-];
+function getSteps(hasWhatsapp: boolean) {
+  return [
+    {
+      body: "It is in your order confirmation, and looks like #1001.",
+      icon: SearchIcon,
+      title: "Find your order number",
+    },
+    hasWhatsapp
+      ? {
+          body: "Enter it above. WhatsApp opens with the message already written.",
+          icon: PremiumChatIcon,
+          title: "Send it to us",
+        }
+      : {
+          body: "Call us and tell us your order number.",
+          icon: PremiumPhoneIcon,
+          title: "Call us",
+        },
+    {
+      body: "We will reply with where your order is. We are available Monday to Saturday, 10:00am to 6:00pm.",
+      icon: PremiumTruckIcon,
+      title: "We reply with the status",
+    },
+  ];
+}
 
 export default function TrackOrderPage() {
   const { phone, whatsapp } = shopConfig.contact;
@@ -58,7 +65,7 @@ export default function TrackOrderPage() {
           <p className="text-label font-medium tracking-[0.2em] text-muted-foreground uppercase">
             Track order
           </p>
-          <SectionHeading align="center" title="Where is my order?" />
+          <SectionHeading as="h1" align="center" title="Where is my order?" />
           <p className="max-w-xl text-body text-pretty text-muted-foreground">
             Send us your order number and we will tell you where it is.
           </p>
@@ -69,9 +76,7 @@ export default function TrackOrderPage() {
         <Container className="grid gap-8 sm:gap-10">
           <div className="mx-auto grid w-full max-w-2xl gap-5 rounded-2xl bg-white p-6 shadow-card sm:p-10">
             <div className="grid gap-1">
-              <h2 className="text-2xl">
-                Ask about your order
-              </h2>
+              <h2 className="text-2xl">Ask about your order</h2>
               <p className="text-body text-muted-foreground">We check it and reply on WhatsApp.</p>
             </div>
             {whatsapp ? (
@@ -82,10 +87,13 @@ export default function TrackOrderPage() {
               </p>
             )}
             {telHref && (
-              <p className="flex items-center gap-2 text-body text-muted-foreground">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-body text-muted-foreground">
                 <PremiumPhoneIcon aria-hidden="true" className="size-4 text-primary" />
                 Prefer to talk? Call{" "}
-                <a className="text-foreground underline underline-offset-4" href={telHref}>
+                <a
+                  className="whitespace-nowrap text-foreground underline underline-offset-4"
+                  href={telHref}
+                >
                   {phone}
                 </a>
               </p>
@@ -93,16 +101,14 @@ export default function TrackOrderPage() {
           </div>
 
           <ul className="grid gap-3 md:grid-cols-3">
-            {STEPS.map((step) => (
+            {getSteps(Boolean(whatsapp)).map((step) => (
               <InfoCard key={step.title} {...step} />
             ))}
           </ul>
 
           <div className="grid gap-5 rounded-2xl bg-white p-6 shadow-card sm:p-10 md:flex md:items-center md:justify-between">
             <div className="grid gap-2">
-              <h2 className="text-2xl">
-                Something wrong with your order?
-              </h2>
+              <h2 className="text-2xl">Something wrong with your order?</h2>
               <p className="text-body text-pretty text-muted-foreground">
                 If a part arrived damaged or does not fit, see our questions or message us.
               </p>

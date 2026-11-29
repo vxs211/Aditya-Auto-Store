@@ -1,6 +1,9 @@
 import { shopConfig } from "@/lib/config";
+import { jsonLd } from "@/lib/seo/json-ld";
 
 function buildSiteSchema() {
+  const sameAs = Object.values(shopConfig.social).filter(Boolean);
+  const { address, phone } = shopConfig.contact;
   return [
     {
       "@context": "https://schema.org",
@@ -8,6 +11,9 @@ function buildSiteSchema() {
       name: shopConfig.site.name,
       url: shopConfig.site.url,
       logo: `${shopConfig.site.url}/icons/icon-512.png`,
+      ...(sameAs.length > 0 && { sameAs }),
+      ...(phone && { telephone: phone }),
+      ...(address && { address: { "@type": "PostalAddress", streetAddress: address, addressCountry: shopConfig.localization.country } }),
     },
     {
       "@context": "https://schema.org",
@@ -30,7 +36,7 @@ export function SiteSchema() {
     <>
       {schemas.map((schema) => (
         <script key={schema["@type"]} type="application/ld+json">
-          {JSON.stringify(schema)}
+          {jsonLd(schema)}
         </script>
       ))}
     </>

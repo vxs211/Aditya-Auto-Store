@@ -76,11 +76,9 @@ function ProductCardImage({
         <ImagePlaceholder className="size-full" />
       )}
       {outOfStock && (
-        <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-          <span className="text-destructive-foreground font-medium text-xs px-2 py-1 bg-destructive rounded">
-            {outOfStockText}
-          </span>
-        </div>
+        <span className="absolute left-2 top-2 rounded-full bg-[#fff1e8] px-2.5 py-1 text-xs font-medium text-foreground shadow-card">
+          {outOfStockText}
+        </span>
       )}
       {children}
     </div>

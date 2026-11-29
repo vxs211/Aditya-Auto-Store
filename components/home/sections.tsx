@@ -41,6 +41,7 @@ function Eyebrow({ children }: { children: string }) {
 export function HomeHero() {
   return (
     <section className="relative h-[calc(100dvh-5rem)] min-h-[32rem] overflow-hidden bg-[linear-gradient(180deg,#F66101_0%,#ffffff_100%)]">
+      <h1 className="sr-only">2 wheeler accessories made to fit your scooter</h1>
       <HeroReveal>
         <div
           aria-hidden="true"
@@ -71,9 +72,9 @@ export function HomeHero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-linear-to-b from-transparent via-white/45 to-white sm:h-40"
       />
-      <div className="hero-button-entrance absolute inset-x-0 bottom-20 z-10 sm:bottom-44 mx-auto flex w-full max-w-lg flex-wrap items-center justify-center gap-3 px-4 lg:landscape:bottom-8">
+      <div className="hero-button-entrance absolute inset-x-0 bottom-36 z-10 sm:bottom-52 mx-auto flex w-full max-w-lg flex-wrap items-center justify-center gap-3 px-4 lg:landscape:bottom-6">
         <Button
-          className="group h-14 gap-4 rounded-full border border-primary-hover bg-linear-to-b from-primary from-65% to-[#ffae78] pl-5 pr-2 text-sm text-white shadow-lg ring-1 ring-inset ring-white/25 hover:shadow-xl"
+          className="group h-14 gap-4 rounded-full border border-primary-hover bg-linear-to-b from-primary from-65% to-[#ffae78] pl-6 pr-2 text-base font-semibold text-white shadow-xl lg:h-16 ring-1 ring-inset ring-white/25 hover:shadow-xl"
           render={<Link href="#shop-by-brand" />}
           size="lg"
         >
@@ -278,7 +279,7 @@ export function PartsTour() {
         <Container className="grid gap-6 xl:h-full xl:min-h-0 xl:grid-rows-[auto_minmax(0,1fr)_auto]">
           <div className="grid justify-items-center gap-3 text-center text-white [&_p]:text-white">
             <Eyebrow>What we make</Eyebrow>
-            <SectionHeading align="center" title="Four parts, one fit" />
+            <SectionHeading align="center" title="Every part, one fit" />
           </div>
           <PartHotspots
             hotspots={HOTSPOTS}
@@ -384,7 +385,7 @@ export async function WhyAditya() {
         <Eyebrow>Why Aditya</Eyebrow>
         <h2 className="text-h2 max-w-2xl">Built for Indian roads</h2>
         <Button
-          className="group h-14 gap-4 rounded-full border border-primary-hover bg-linear-to-b from-primary from-65% to-[#ffae78] pl-5 pr-2 text-sm text-white shadow-lg ring-1 ring-inset ring-white/25 hover:shadow-xl"
+          className="group h-14 gap-4 rounded-full border border-primary-hover bg-linear-to-b from-primary from-65% to-[#ffae78] pl-6 pr-2 text-base font-semibold text-white shadow-xl lg:h-16 ring-1 ring-inset ring-white/25 hover:shadow-xl"
           render={<Link href="/about" />}
           size="lg"
         >
@@ -410,7 +411,7 @@ export async function BlogSection() {
         <div className="grid justify-items-center gap-3 text-center">
           <SectionHeading title="From the blog" />
           <Button
-            className="group h-14 gap-4 rounded-full border border-primary-hover bg-linear-to-b from-primary from-65% to-[#ffae78] pl-5 pr-2 text-sm text-white shadow-lg ring-1 ring-inset ring-white/25 hover:shadow-xl"
+            className="group h-14 gap-4 rounded-full border border-primary-hover bg-linear-to-b from-primary from-65% to-[#ffae78] pl-6 pr-2 text-base font-semibold text-white shadow-xl lg:h-16 ring-1 ring-inset ring-white/25 hover:shadow-xl"
             render={<Link href="/guides" />}
             size="lg"
           >
@@ -528,7 +529,7 @@ export function HomeContactBand() {
           </p>
           <div className="flex w-full flex-col items-center justify-center gap-3 min-[400px]:flex-row min-[400px]:flex-wrap">
             <Button
-              className="group h-14 gap-4 rounded-full border border-primary-hover bg-linear-to-b from-primary from-65% to-[#ffae78] pl-5 pr-2 text-sm text-white shadow-lg ring-1 ring-inset ring-white/25 hover:shadow-xl"
+              className="group h-14 gap-4 rounded-full border border-primary-hover bg-linear-to-b from-primary from-65% to-[#ffae78] pl-6 pr-2 text-base font-semibold text-white shadow-xl lg:h-16 ring-1 ring-inset ring-white/25 hover:shadow-xl"
               render={<Link href="/collections" />}
               size="lg"
             >

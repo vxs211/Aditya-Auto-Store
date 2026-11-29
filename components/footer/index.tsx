@@ -51,7 +51,7 @@ export async function Footer() {
   return (
     <footer
       id="site-footer"
-      className="relative z-40 flex min-h-dvh flex-col bg-[linear-gradient(180deg,#ffffff_0%,#F66101_100%)] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] text-foreground lg:z-auto lg:min-h-0 lg:pb-0"
+      className="relative z-40 flex min-h-dvh flex-col bg-[linear-gradient(180deg,#ffffff_0%,#F66101_100%)] pb-[calc(7rem+env(safe-area-inset-bottom,0px))] text-foreground lg:z-auto lg:min-h-0 lg:pb-0"
     >
       {/* pb-22 clears the fixed agent ActionBar pill when it renders */}
       <Container
@@ -87,7 +87,7 @@ export async function Footer() {
             <FooterList links={helpLinks} title="Help" />
           </div>
 
-          <div className="grid content-start gap-6 rounded-xl bg-muted p-6 md:col-span-2 md:p-8 lg:col-span-1">
+          <div className="grid content-start gap-6 rounded-2xl bg-white p-6 shadow-card md:col-span-2 md:p-8 lg:col-span-1">
             <div className="grid gap-3">
               <h3 className={HEADING}>Address</h3>
               <address className="text-muted-foreground not-italic">
@@ -100,11 +100,11 @@ export async function Footer() {
         {contact.phone && phoneHref && (
           <div className="mt-12 grid gap-1 rounded-xl bg-primary p-5 text-white md:max-w-xs">
             <p className="text-small">Need help? Call us</p>
-            <a className="text-h4" href={phoneHref}>
+            <a className="text-h4 flex min-h-11 items-center" href={phoneHref}>
               {contact.phone}
             </a>
             {contact.secondaryPhone && phone2Href && (
-              <a className="text-h4" href={phone2Href}>
+              <a className="text-h4 flex min-h-11 items-center" href={phone2Href}>
                 {contact.secondaryPhone}
               </a>
             )}
@@ -136,12 +136,12 @@ function FooterList({ links, title }: { links: FooterLink[]; title: string }) {
   return (
     <div className="grid content-start gap-4">
       <h3 className={HEADING}>{title}</h3>
-      <ul className="grid gap-3">
+      <ul className="grid gap-0 lg:gap-1">
         {links.map((link) => (
           <li key={link.url}>
             <MenuLink
               url={link.url}
-              className="block text-ink-soft transition-colors hover:text-foreground hover:underline"
+              className="flex min-h-11 items-center text-ink-soft transition-colors hover:text-foreground hover:underline"
             >
               {link.title}
             </MenuLink>

@@ -34,13 +34,22 @@ const TEXT_FIELDS = [
   { autoComplete: "given-name", key: "firstName", label: "First name", span: false },
   { autoComplete: "family-name", key: "lastName", label: "Last name", span: false },
   { autoComplete: "organization", key: "company", label: "Company", span: true },
-  { autoComplete: "address-line1", key: "address1", label: "Address", span: true },
-  { autoComplete: "address-line2", key: "address2", label: "Apartment, suite, etc.", span: true },
-  { autoComplete: "address-level2", key: "city", label: "City", span: false },
-  { autoComplete: "address-level1", key: "zoneCode", label: "State / Province code", span: false },
-  { autoComplete: "postal-code", key: "zip", label: "ZIP / Postal code", span: false },
-  { autoComplete: "country", key: "countryCode", label: "Country code", span: false },
-  { autoComplete: "tel", key: "phoneNumber", label: "Phone", span: true },
+  {
+    autoComplete: "address-line1",
+    key: "address1",
+    label: "Flat, house no., building",
+    span: true,
+  },
+  {
+    autoComplete: "address-line2",
+    key: "address2",
+    label: "Area, street, landmark",
+    span: true,
+  },
+  { autoComplete: "address-level2", key: "city", label: "City / Town", span: false },
+  { autoComplete: "address-level1", key: "zoneCode", label: "State", span: false },
+  { autoComplete: "postal-code", key: "zip", label: "PIN code", span: false },
+  { autoComplete: "tel", key: "phoneNumber", label: "Mobile number", span: false },
 ] as const satisfies readonly {
   autoComplete: string;
   key: keyof CustomerAddressInput;
@@ -48,7 +57,58 @@ const TEXT_FIELDS = [
   span: boolean;
 }[];
 
-const REQUIRED_FIELDS = new Set<keyof CustomerAddressInput>(["address1", "city", "countryCode"]);
+const REQUIRED_FIELDS = new Set<keyof CustomerAddressInput>([
+  "address1",
+  "city",
+  "zoneCode",
+  "zip",
+]);
+
+// The store ships within India only, so the country is fixed and the state is picked from this list.
+const COUNTRY_CODE = "IN";
+const STATES = [
+  ["AN", "Andaman and Nicobar Islands"],
+  ["AP", "Andhra Pradesh"],
+  ["AR", "Arunachal Pradesh"],
+  ["AS", "Assam"],
+  ["BR", "Bihar"],
+  ["CH", "Chandigarh"],
+  ["CG", "Chhattisgarh"],
+  ["DN", "Dadra and Nagar Haveli and Daman and Diu"],
+  ["DL", "Delhi"],
+  ["GA", "Goa"],
+  ["GJ", "Gujarat"],
+  ["HR", "Haryana"],
+  ["HP", "Himachal Pradesh"],
+  ["JK", "Jammu and Kashmir"],
+  ["JH", "Jharkhand"],
+  ["KA", "Karnataka"],
+  ["KL", "Kerala"],
+  ["LA", "Ladakh"],
+  ["LD", "Lakshadweep"],
+  ["MP", "Madhya Pradesh"],
+  ["MH", "Maharashtra"],
+  ["MN", "Manipur"],
+  ["ML", "Meghalaya"],
+  ["MZ", "Mizoram"],
+  ["NL", "Nagaland"],
+  ["OR", "Odisha"],
+  ["PY", "Puducherry"],
+  ["PB", "Punjab"],
+  ["RJ", "Rajasthan"],
+  ["SK", "Sikkim"],
+  ["TN", "Tamil Nadu"],
+  ["TS", "Telangana"],
+  ["TR", "Tripura"],
+  ["UP", "Uttar Pradesh"],
+  ["UK", "Uttarakhand"],
+  ["WB", "West Bengal"],
+] as const;
+
+const FIELD_HINTS: Partial<Record<keyof CustomerAddressInput, string>> = {
+  phoneNumber: "10-digit number, e.g. 9876543210",
+  zip: "6 digits, e.g. 400001",
+};
 
 export function AddressBook({ addresses }: { addresses: CustomerAddress[] }) {
   const [formState, setFormState] = useState<FormState>(null);
@@ -132,9 +192,10 @@ function AddressForm({ address, onSuccess }: { address?: CustomerAddress; onSucc
     setFieldErrors({});
 
     startTransition(async () => {
+      const input = { ...values, countryCode: COUNTRY_CODE };
       const result = address
-        ? await updateAddressAction(address.id, values, isDefault)
-        : await createAddressAction(values, isDefault);
+        ? await updateAddressAction(address.id, input, isDefault)
+        : await createAddressAction(input, isDefault);
 
       if (result.success) {
         onSuccess();
@@ -158,26 +219,48 @@ function AddressForm({ address, onSuccess }: { address?: CustomerAddress; onSucc
                 {field.label}
                 {REQUIRED_FIELDS.has(field.key) ? <span aria-hidden="true"> *</span> : null}
               </Label>
-              <Input
-                id={field.key}
-                name={field.key}
-                value={values[field.key] ?? ""}
-                onChange={(event) =>
-                  setValues((prev) => ({ ...prev, [field.key]: event.target.value }))
-                }
-                autoComplete={field.autoComplete}
-                required={REQUIRED_FIELDS.has(field.key)}
-                aria-invalid={fieldError ? true : undefined}
-                placeholder={
-                  field.key === "countryCode"
-                    ? "e.g. US"
-                    : field.key === "zoneCode"
-                      ? "e.g. CA"
-                      : undefined
-                }
-              />
+              {field.key === "zoneCode" ? (
+                <select
+                  id={field.key}
+                  name={field.key}
+                  value={values.zoneCode ?? ""}
+                  onChange={(event) =>
+                    setValues((prev) => ({ ...prev, zoneCode: event.target.value }))
+                  }
+                  autoComplete={field.autoComplete}
+                  required
+                  aria-invalid={fieldError ? true : undefined}
+                  aria-describedby={fieldError ? `${field.key}-error` : undefined}
+                  className="h-10 w-full rounded-md border bg-white px-3 text-sm"
+                >
+                  <option value="">Select state</option>
+                  {STATES.map(([code, name]) => (
+                    <option key={code} value={code}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <Input
+                  id={field.key}
+                  name={field.key}
+                  value={values[field.key] ?? ""}
+                  onChange={(event) =>
+                    setValues((prev) => ({ ...prev, [field.key]: event.target.value }))
+                  }
+                  autoComplete={field.autoComplete}
+                  required={REQUIRED_FIELDS.has(field.key)}
+                  aria-invalid={fieldError ? true : undefined}
+                  aria-describedby={fieldError ? `${field.key}-error` : undefined}
+                  placeholder={FIELD_HINTS[field.key]}
+                  inputMode={
+                    field.key === "zip" || field.key === "phoneNumber" ? "numeric" : undefined
+                  }
+                  maxLength={field.key === "zip" ? 6 : field.key === "phoneNumber" ? 10 : undefined}
+                />
+              )}
               {fieldError ? (
-                <p role="alert" className="text-xs text-destructive">
+                <p id={`${field.key}-error`} role="alert" className="text-xs text-destructive">
                   {fieldError}
                 </p>
               ) : null}

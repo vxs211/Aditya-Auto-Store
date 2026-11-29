@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
-import { CollectionCard } from "@/components/collections/collection-card";
+import { displayTitle } from "@/components/collections/collection-card";
+import { ModelCard } from "@/components/collections/model-card";
 import { Container } from "@/components/ui/container";
+import { Link } from "@/components/ui/link";
 import { Page } from "@/components/ui/page";
-import { getCollectionsListing } from "@/lib/collections/server";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { brandLogoSrc } from "@/lib/brand-logos";
+import { brandDisplayName, HIDDEN_MODEL_HANDLES, modelDisplayName } from "@/lib/collections";
+import { getCollectionsListing, getFitmentBrands } from "@/lib/collections/server";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -30,34 +36,77 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const GRID = "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4";
+
 export default async function CollectionsPage() {
-  // "Home page" only features products on the home page; the Honda and TVS brand cards are not listed here.
-  const collections = (await getCollectionsListing({})).filter(
-    ({ handle, title }) =>
-      handle !== "frontpage" && !["home page", "honda", "tvs"].includes(title.trim().toLowerCase()),
+  const [listing, brands] = await Promise.all([getCollectionsListing({}), getFitmentBrands()]);
+  const bestSellers = listing.find(({ handle }) => handle === "best-sellers");
+  // Honda leads, the other brands follow in their usual order.
+  const ordered = [...brands].sort(
+    (a, b) => Number(b.handle === "honda") - Number(a.handle === "honda"),
   );
-  const viewCollectionLabel = "View this collection";
   return (
     <Page className="gap-0 bg-white pt-0 md:pt-0">
-      <Container className="grid gap-10 py-12 sm:py-16 lg:py-24">
+      <Container className="grid gap-14 py-12 sm:py-16 lg:py-24">
         <div className="grid justify-items-center gap-3 text-center">
-          <h1 className="font-heading text-h2 text-balance">Collections</h1>
+          <SectionHeading as="h1" align="center" title="Collections" />
           <p className="text-body text-muted-foreground">Every brand and fitment in one place</p>
         </div>
 
-        {collections.length > 0 ? (
-          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
-            {collections.map((collection) => (
-              <CollectionCard
-                key={collection.handle}
-                collection={collection}
-                viewCollectionLabel={viewCollectionLabel}
-              />
-            ))}
-          </div>
-        ) : (
-          <p className="text-muted-foreground">No collections found.</p>
+        {bestSellers && (
+          <section className="grid gap-5">
+            <SectionHeading align="center" title="Best sellers" />
+            <ul className={GRID}>
+              <li>
+                <ModelCard
+                  image={bestSellers.thumbnail}
+                  title={displayTitle(bestSellers.title)}
+                  url={`/collections/${bestSellers.handle}`}
+                />
+              </li>
+            </ul>
+          </section>
         )}
+
+        {ordered.map((brand) => {
+          const logo = brandLogoSrc(brand.handle);
+          const models = brand.models.filter(({ handle }) => !HIDDEN_MODEL_HANDLES.has(handle));
+          if (models.length === 0) return null;
+          const name = brandDisplayName(brand.title);
+          return (
+            <section className="grid gap-5" key={brand.handle}>
+              <div className="grid justify-items-center gap-3 text-center">
+                {logo && (
+                  <Image
+                    alt=""
+                    className="h-12 w-28 object-contain"
+                    height={48}
+                    src={logo}
+                    width={112}
+                  />
+                )}
+                <h2 className="font-heading text-h2">{name}</h2>
+                <Link
+                  className="inline-flex h-11 items-center rounded-full bg-white px-5 text-small font-semibold shadow-card transition-shadow hover:shadow-card-hover"
+                  href={`/collections/${brand.handle}`}
+                >
+                  View all
+                </Link>
+              </div>
+              <ul className={GRID}>
+                {models.map((model) => (
+                  <li key={model.handle}>
+                    <ModelCard
+                      image={model.image}
+                      title={modelDisplayName(model.title, model.handle)}
+                      url={`/collections/${model.handle}`}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
       </Container>
     </Page>
   );

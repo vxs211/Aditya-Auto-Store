@@ -8,6 +8,7 @@ import { ArrowRIcon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
 import { Page } from "@/components/ui/page";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { Skeleton } from "@/components/ui/skeleton";
 import { getFitmentBrands } from "@/lib/collections/server";
 import { GUIDES } from "@/lib/guides";
 import { pickGuidePhotos } from "@/lib/guides/photos";
@@ -16,7 +17,6 @@ import { buildAlternates, buildOpenGraph } from "@/lib/seo";
 const TITLE = "Blog: scooter accessory guides";
 const DESCRIPTION =
   "Guides to choosing, fitting and looking after scooter accessories, with real parts and prices, from Aditya Auto Accessories in Ahmedabad.";
-
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -38,7 +38,7 @@ export default function GuidesPage() {
           <p className="text-label font-medium tracking-[0.2em] text-muted-foreground uppercase">
             The journal
           </p>
-          <SectionHeading align="center" title="Parts, fitment and care" />
+          <SectionHeading as="h1" align="center" title="Parts, fitment and care" />
           <p className="max-w-xl text-body text-pretty text-muted-foreground">
             Guides to choosing, fitting and looking after scooter accessories, from the people who
             make them.
@@ -47,11 +47,32 @@ export default function GuidesPage() {
       </section>
 
       <section className="bg-white pb-12 sm:pb-16 lg:pb-24">
-        <Suspense fallback={null}>
+        <Suspense fallback={<PostsSkeleton />}>
           <Posts />
         </Suspense>
       </section>
     </Page>
+  );
+}
+
+function PostsSkeleton() {
+  return (
+    <Container>
+      <ul aria-busy="true" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: GUIDES.length }, (_, index) => (
+          <li
+            className="flex flex-col gap-3 rounded-2xl bg-white p-3 shadow-card sm:p-4"
+            key={index}
+          >
+            <Skeleton className="aspect-16/10 w-full rounded-2xl" />
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-6 w-full" />
+            <Skeleton className="h-6 w-2/3" />
+            <Skeleton className="h-7 w-32 rounded-full" />
+          </li>
+        ))}
+      </ul>
+    </Container>
   );
 }
 
@@ -88,9 +109,7 @@ async function Posts() {
                     >
                       {formatPostDate(guide.published)}
                     </time>
-                    <h3
-                      className="text-xl leading-[1.29] font-medium tracking-normal text-balance text-foreground"
-                    >
+                    <h3 className="text-xl leading-[1.29] font-medium tracking-normal text-balance text-foreground">
                       {guide.title}
                     </h3>
                     <span className="mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-[#F66101] py-0.5 pr-0.5 pl-3 text-xs font-medium text-white">

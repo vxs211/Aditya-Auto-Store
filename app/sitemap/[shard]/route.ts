@@ -33,6 +33,7 @@ async function renderStatic(): Promise<Response> {
   const entries = [
     "/",
     "/about",
+    "/collections",
     "/contact",
     "/faq",
     "/return-policy",

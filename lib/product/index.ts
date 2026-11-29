@@ -139,10 +139,14 @@ export function buildProductUrl(
   selectedOptions: readonly SelectedOption[],
   base?: URLSearchParams,
 ): string {
+  // Single-variant products expose a placeholder Title/Default Title option that should never reach the URL.
+  const options = selectedOptions.filter(
+    (option) => !(option.name === "Title" && option.value === "Default Title"),
+  );
   const searchParams = buildProductSelectionSearchParams({
     base,
-    optionNames: base ? [...base.keys()].filter((key) => isOptionParam(key, selectedOptions)) : [],
-    selectedOptions,
+    optionNames: base ? [...base.keys()].filter((key) => isOptionParam(key, options)) : [],
+    selectedOptions: options,
   });
   return searchParams.size > 0 ? `/products/${handle}?${searchParams}` : `/products/${handle}`;
 }

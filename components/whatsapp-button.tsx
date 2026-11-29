@@ -10,7 +10,7 @@ export function WhatsAppButton() {
     <a
       id="whatsapp-button"
       aria-label="Chat on WhatsApp"
-      className="fixed right-5 bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] z-40 lg:bottom-5 group bar-round flex h-14 min-w-14 items-center justify-center bg-[#25D366] px-3.5 text-white shadow-lg transition-[background-color,box-shadow] outline-none hover:bg-[#1ebe5a] hover:shadow-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      className="fixed right-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] z-40 lg:right-5 lg:bottom-5 group bar-round flex h-11 min-w-11 items-center justify-center bg-[#25D366] px-0 lg:h-14 lg:min-w-14 text-white shadow-lg transition-[background-color,box-shadow] outline-none hover:bg-[#1ebe5a] hover:shadow-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       href={`https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(MESSAGE)}`}
       rel="noopener noreferrer"
       target="_blank"
@@ -21,7 +21,7 @@ export function WhatsAppButton() {
       />
       <svg
         aria-hidden="true"
-        className="size-7 shrink-0 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 group-focus-visible:-rotate-12 motion-reduce:transform-none"
+        className="size-5 shrink-0 lg:size-6 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 group-focus-visible:-rotate-12 motion-reduce:transform-none"
         fill="currentColor"
         viewBox="0 0 24 24"
       >

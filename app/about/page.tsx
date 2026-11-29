@@ -193,7 +193,7 @@ export default function AboutPage() {
             <p className="text-label font-medium tracking-[0.2em] text-muted-foreground uppercase">
               About us
             </p>
-            <SectionHeading align="center" title="Built in Ahmedabad since 2006" />
+            <SectionHeading as="h1" align="center" title="Built in Ahmedabad since 2006" />
             <p className="max-w-2xl text-body text-pretty text-muted-foreground">
               From our own unit in Ahmedabad, Gujarat, we make stainless steel parts for scooters,
               motorcycles and electric vehicles. Every part is made to fit one model and built to

@@ -41,11 +41,11 @@ export function ProductAccordions({ descriptionHtml }: { descriptionHtml: string
       <AccordionItem value="fitment">
         <AccordionTrigger className="py-4 text-base">Fitment help</AccordionTrigger>
         <AccordionContent className="text-base/relaxed text-pretty text-muted-foreground">
-          Check the product description for compatible models and years. If you are unsure,{" "}
+          Browse the collection for your scooter model to see the parts listed for it. If you are unsure,{" "}
           <Link className="underline underline-offset-4" href="/contact">
             contact us
           </Link>{" "}
-          with your scooter model and year before ordering.
+          or message us on WhatsApp with your scooter model and year before ordering.
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="shipping">

@@ -45,12 +45,15 @@ const michroma = Michroma({
 });
 
 async function StoreAssistant() {
-  const brands = (await getFitmentBrands()).map(({ handle, models, title }) => ({
-    handle,
-    models: models
-      .filter(({ handle }) => !HIDDEN_MODEL_HANDLES.has(handle))
-      .map(({ handle, title }) => ({ handle, title: modelDisplayName(title, handle) })),
-    title: brandDisplayName(title),
+  const brands = (await getFitmentBrands()).map((brand) => ({
+    handle: brand.handle,
+    models: brand.models
+      .filter((model) => !HIDDEN_MODEL_HANDLES.has(model.handle))
+      .map((model) => ({
+        handle: model.handle,
+        title: modelDisplayName(model.title, model.handle),
+      })),
+    title: brandDisplayName(brand.title),
   }));
   return <AgentButton brands={brands} />;
 }
@@ -69,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script
           id="first-home"
           strategy="beforeInteractive"
+          // oxlint-disable-next-line react/no-danger -- Static inline string, no user input.
           dangerouslySetInnerHTML={{
             __html: "document.documentElement.dataset.firstHome=location.pathname==='/'?'1':'0'",
           }}
@@ -118,8 +122,9 @@ export const generateMetadata = async (): Promise<Metadata> => {
     generator: shopConfig.site.name,
     metadataBase: new URL(shopConfig.site.url),
     openGraph: {
-      images: [{ url: "/og-default.png", width: 1200, height: 628 }],
+      images: [{ url: "/og-default.png", width: 1200, height: 630 }],
     },
+    twitter: { card: "summary_large_image" },
     title: {
       default: shopConfig.site.name,
       template: `%s | ${shopConfig.site.name}`,

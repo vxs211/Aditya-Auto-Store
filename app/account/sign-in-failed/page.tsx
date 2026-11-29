@@ -18,7 +18,7 @@ export default function SignInFailedPage() {
     <Page className="flex flex-1 flex-col">
       <Container className="flex flex-1 flex-col items-center justify-center text-center">
         <div className="flex flex-col items-center gap-2.5 text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl">Sign-in failed</h1>
+          <h1 className="font-heading text-h2 text-balance">Sign-in failed</h1>
           <p className="max-w-xl text-sm text-muted-foreground md:text-base">
             Your sign-in didn’t finish. Try again, or keep shopping without an account.
           </p>

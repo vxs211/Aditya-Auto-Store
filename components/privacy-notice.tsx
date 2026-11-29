@@ -1,22 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "aditya-cookie-preferences";
 
 export function PrivacyNotice() {
-  const [visible, setVisible] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  // Server and first client render: hidden. After hydration: shown until a choice is stored.
+  const unseen = useSyncExternalStore(
+    () => () => {},
+    () => {
+      try {
+        return !localStorage.getItem(STORAGE_KEY);
+      } catch {
+        return true;
+      }
+    },
+    () => false,
+  );
+  const visible = unseen && !dismissed;
   const [customising, setCustomising] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
-
-  useEffect(() => {
-    try {
-      setVisible(!localStorage.getItem(STORAGE_KEY));
-    } catch {
-      setVisible(true);
-    }
-  }, []);
 
   function save(analyticsChoice: boolean, marketingChoice: boolean) {
     try {
@@ -27,7 +32,7 @@ export function PrivacyNotice() {
     } catch {
       // The notice appears again when browser storage is unavailable.
     }
-    setVisible(false);
+    setDismissed(true);
   }
 
   if (!visible) return null;

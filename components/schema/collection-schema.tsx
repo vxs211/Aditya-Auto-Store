@@ -1,4 +1,5 @@
 import { shopConfig } from "@/lib/config";
+import { jsonLd } from "@/lib/seo/json-ld";
 
 interface CollectionSchemaData {
   handle: string;
@@ -17,5 +18,5 @@ export function CollectionSchema({ collection }: { collection: CollectionSchemaD
     dateModified: collection.updatedAt,
   };
 
-  return <script type="application/ld+json">{JSON.stringify(schema)}</script>;
+  return <script type="application/ld+json">{jsonLd(schema)}</script>;
 }

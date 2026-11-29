@@ -165,14 +165,14 @@ function CartLineItem({ card, item }: CartLineItemProps) {
             <>
               <div
                 aria-label="Item quantity"
-                className="grid h-9 grid-cols-[2.25rem_1.75rem_2.25rem] rounded-full bg-white shadow-card"
+                className="grid h-11 grid-cols-[2.75rem_2rem_2.75rem] sm:h-9 sm:grid-cols-[2.25rem_1.75rem_2.25rem] rounded-full bg-white shadow-card"
                 role="group"
               >
                 <button
                   {...register("decrease")}
                   type="submit"
                   aria-label={`Decrease quantity: ${lineName}`}
-                  className="flex h-9 cursor-pointer items-center justify-center p-0 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex h-11 cursor-pointer items-center justify-center p-0 sm:h-9 disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={isOptimistic || !canUpdateQuantity || quantity <= 1}
                 >
                   <MinusIcon className="size-3 shrink-0" />
@@ -181,7 +181,7 @@ function CartLineItem({ card, item }: CartLineItemProps) {
                   key={quantity}
                   {...register("quantity", { interactive: true, value: quantity })}
                   aria-label={`Quantity: ${lineName}`}
-                  className="h-9 w-7 rounded-full bg-transparent text-center text-xs font-medium tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
+                  className="h-11 w-8 rounded-full sm:h-9 sm:w-7 bg-transparent text-center text-xs font-medium tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
                   disabled={isOptimistic || !canUpdateQuantity}
                   max={99}
                   min={canRemove ? 0 : 1}
@@ -190,7 +190,7 @@ function CartLineItem({ card, item }: CartLineItemProps) {
                   {...register("increase")}
                   type="submit"
                   aria-label={`Increase quantity: ${lineName}`}
-                  className="flex h-9 cursor-pointer items-center justify-center p-0 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex h-11 cursor-pointer items-center justify-center p-0 sm:h-9 disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={isOptimistic || !canUpdateQuantity || quantity >= 99}
                 >
                   <PlusIcon className="size-3 shrink-0" />
@@ -199,7 +199,7 @@ function CartLineItem({ card, item }: CartLineItemProps) {
               <button
                 {...register("remove")}
                 type="submit"
-                className="flex size-9 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-destructive disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex size-11 cursor-pointer sm:size-9 items-center justify-center text-muted-foreground transition-colors hover:text-destructive disabled:cursor-not-allowed disabled:opacity-40"
                 disabled={isOptimistic || !canRemove}
                 aria-label={`Remove item: ${lineName}`}
               >

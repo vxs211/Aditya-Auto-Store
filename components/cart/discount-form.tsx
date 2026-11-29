@@ -1,7 +1,6 @@
 "use client";
 
 import type { CartData } from "@shopify/hydrogen";
-import { cn } from "cn";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -27,6 +26,10 @@ export function DiscountForm({ cart }: DiscountFormProps) {
       ...group.warnings,
     ])[0]?.message ??
     null;
+  // An invalid code is not shown as a chip; its error text explains it.
+  const appliedCodes = cart.discountCodes.filter(
+    (discount) => discount.applicable || pendingDiscountCodes.has(discount.code),
+  );
   return (
     <div className="grid gap-2.5">
       <form
@@ -61,14 +64,15 @@ export function DiscountForm({ cart }: DiscountFormProps) {
           placeholder="Discount code"
           aria-label="Discount code"
           aria-invalid={error ? true : undefined}
+          aria-describedby={error ? "discount-error" : undefined}
           disabled={isPending}
           autoComplete="off"
           spellCheck={false}
-          className="h-10 flex-1 rounded-full px-4"
+          className="h-11 flex-1 rounded-full px-4 sm:h-10"
         />
         <Button
           {...register("discount-apply")}
-          className="h-10 rounded-full px-5"
+          className="h-11 rounded-full px-5 sm:h-10"
           type="submit"
           disabled={isPending || code.trim() === ""}
         >
@@ -84,16 +88,14 @@ export function DiscountForm({ cart }: DiscountFormProps) {
       </form>
 
       {error ? (
-        <p role="alert" className="text-xs text-destructive">
+        <p id="discount-error" role="alert" className="text-xs text-destructive">
           {error}
         </p>
       ) : null}
 
-      {cart.discountCodes.length > 0 ? (
+      {appliedCodes.length > 0 ? (
         <ul className="flex flex-wrap gap-1.5" aria-label="Discount">
-          {cart.discountCodes.map((discount) => {
-            const isCodePending = pendingDiscountCodes.has(discount.code);
-            const isInvalid = !discount.applicable && !isCodePending;
+          {appliedCodes.map((discount) => {
             return (
               <li key={discount.code}>
                 {/* Hydrogen reads FormData from the native submit event, before a React onClick could populate a shared input. */}
@@ -103,29 +105,16 @@ export function DiscountForm({ cart }: DiscountFormProps) {
                       setLocalError(null);
                     },
                   })}
-                  className={cn(
-                    "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs",
-                    discount.applicable || isCodePending
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-muted text-muted-foreground border border-input",
-                  )}
+                  className="inline-flex items-center gap-1 rounded-full bg-primary py-0.5 pr-0.5 pl-2.5 text-xs text-primary-foreground"
                 >
                   <input type="hidden" {...register("discountCode", { value: discount.code })} />
-                  <span className={cn(isInvalid && "line-through")}>{discount.code}</span>
-                  {isInvalid ? (
-                    <span className="text-xs uppercase tracking-wide">Not applicable</span>
-                  ) : null}
+                  <span>{discount.code}</span>
                   <button
                     {...register("discount-remove")}
                     type="submit"
                     aria-label={`${"Remove discount"}: ${discount.code}`}
                     disabled={isPending}
-                    className={cn(
-                      "ml-0.5 inline-flex size-4 items-center justify-center rounded-sm cursor-pointer disabled:cursor-not-allowed",
-                      discount.applicable || isCodePending
-                        ? "hover:bg-primary-foreground/15"
-                        : "hover:bg-foreground/10",
-                    )}
+                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full hover:bg-primary-foreground/15 disabled:cursor-not-allowed sm:size-7"
                   >
                     <X className="size-3" aria-hidden="true" />
                   </button>

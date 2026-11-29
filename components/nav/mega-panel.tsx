@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/container";
 import { ArrowRIcon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
+import { brandLogoSrc } from "@/lib/brand-logos";
 import type { MenuItem } from "@/lib/menu/types";
 
 import { MenuLink } from "./menu-link";
@@ -17,17 +18,9 @@ const ENTER =
   "animate-[menu-in_900ms_cubic-bezier(0.16,1,0.3,1)_backwards] motion-reduce:animate-none";
 
 // Brand logo files in /public/brand/manufacturers, matched by the collection handle in the entry URL.
-const BRAND_LOGOS: Partial<Record<string, string>> = {
-  "bajaj-chetak-accessories": "bajaj",
-  honda: "honda",
-  "suzuki-accessories": "suzuki",
-  "tvs-accessories": "tvs",
-  "yamaha-accessories": "yamaha",
-};
 
 function brandLogo(url: string) {
-  const logo = BRAND_LOGOS[url.split("/").filter(Boolean).pop() ?? ""];
-  return logo ? `/brand/manufacturers/${logo}.svg` : undefined;
+  return brandLogoSrc(url.split("/").filter(Boolean).pop() ?? "");
 }
 
 export interface MegaCard {

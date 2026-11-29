@@ -112,7 +112,7 @@ function CartPageLayout({ children, count, summary, warnings, ...props }: CartPa
     <Page className="bg-white pt-0 md:pt-0" {...props}>
       <section className="bg-white pt-12 pb-8 sm:pt-16 sm:pb-10 lg:pt-24 lg:pb-12">
         <Container className="flex items-center justify-center gap-3">
-          <SectionHeading align="center" title="Your cart" />
+          <SectionHeading as="h1" align="center" title="Your cart" />
           {count}
         </Container>
       </section>

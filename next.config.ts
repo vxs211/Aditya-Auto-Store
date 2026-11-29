@@ -22,6 +22,15 @@ const nextConfig: NextConfig = {
     ],
     unoptimized: !!process.env.V0_CALLBACK_URL,
   },
+  async redirects() {
+    return [
+      { source: "/pages/contact", destination: "/contact", permanent: false },
+      { source: "/policies/refund-policy", destination: "/return-policy", permanent: false },
+      { source: "/policies/terms-of-service", destination: "/terms", permanent: false },
+      { source: "/blogs/news", destination: "/guides", permanent: false },
+      { source: "/blogs/news/:slug", destination: "/guides", permanent: false },
+    ];
+  },
   partialPrefetching: true,
   reactCompiler: true,
   turbopack: {

@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 
 import { neon } from "@neondatabase/serverless";
 import { z } from "zod";
@@ -47,6 +47,13 @@ async function readBody(request: Request): Promise<Buffer | null> {
   return Buffer.concat(chunks, size);
 }
 
+function tokenMatches(given: string | null, expected: string): boolean {
+  if (given === null) return false;
+  const a = Buffer.from(given);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
 export async function GET(request: Request) {
   const token = process.env.WHATSAPP_VERIFY_TOKEN;
   if (process.env.WHATSAPP_INTAKE_ENABLED !== "1" || !token) {
@@ -56,7 +63,7 @@ export async function GET(request: Request) {
   const challenge = params.get("hub.challenge");
   if (
     params.get("hub.mode") !== "subscribe" ||
-    params.get("hub.verify_token") !== token ||
+    !tokenMatches(params.get("hub.verify_token"), token) ||
     !challenge
   ) {
     return new Response(null, { status: 403 });

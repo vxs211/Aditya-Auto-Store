@@ -56,7 +56,7 @@ export function PageHero({
             {eyebrow}
           </p>
         )}
-        <SectionHeading align="center" title={title} />
+        <SectionHeading as="h1" align="center" title={title} />
         {children && (
           <p className="max-w-xl text-body text-pretty text-muted-foreground">{children}</p>
         )}
@@ -83,7 +83,7 @@ export function PolicyCard({
       data-reveal
     >
       <span
-        className={`font-sans grid size-14 shrink-0 place-items-center rounded-2xl bg-[#fff1e8] text-2xl font-semibold text-primary tabular-nums`}
+        className={`font-sans grid size-14 shrink-0 place-items-center rounded-2xl bg-[#fff1e8] text-2xl font-semibold text-foreground tabular-nums`}
       >
         {Icon ? <Icon aria-hidden="true" className="size-8 text-primary" /> : number}
       </span>

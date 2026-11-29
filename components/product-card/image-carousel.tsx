@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import Image from "next/image";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/icon";
 import { ImagePlaceholder } from "@/components/ui/image-placeholder";
@@ -28,10 +28,12 @@ export function ProductImageCarousel({
   outOfStockText,
 }: ProductImageCarouselProps) {
   const [index, setIndex] = useState(0);
+  const [prevImages, setPrevImages] = useState(images);
   // Reset when the product's image set changes (e.g. card reused for a different product).
-  useEffect(() => {
+  if (prevImages !== images) {
+    setPrevImages(images);
     setIndex(0);
-  }, [images]);
+  }
 
   const total = images.length;
   const current = images[Math.min(index, Math.max(0, total - 1))] ?? null;
@@ -59,11 +61,9 @@ export function ProductImageCarousel({
         <ImagePlaceholder className="size-full" />
       )}
       {outOfStock && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black/60">
-          <span className="rounded bg-destructive px-2 py-1 text-xs font-medium text-destructive-foreground">
-            {outOfStockText}
-          </span>
-        </div>
+        <span className="absolute left-2 top-2 rounded-full bg-[#fff1e8] px-2.5 py-1 text-xs font-medium text-foreground shadow-card">
+          {outOfStockText}
+        </span>
       )}
       {hasMultiple && (
         <div className="pointer-events-none absolute inset-y-0 left-0 flex w-1/2 items-center">

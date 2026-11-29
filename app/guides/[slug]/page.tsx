@@ -9,12 +9,13 @@ import { Container } from "@/components/ui/container";
 import { ArrowRIcon, ChevronLeftIcon } from "@/components/ui/icon";
 import { Link } from "@/components/ui/link";
 import { Page } from "@/components/ui/page";
+import { Skeleton } from "@/components/ui/skeleton";
 import { getFitmentBrands } from "@/lib/collections/server";
 import { shopConfig } from "@/lib/config";
 import { GUIDES, getGuide } from "@/lib/guides";
 import { pickGuidePhotos } from "@/lib/guides/photos";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
-
+import { jsonLd } from "@/lib/seo/json-ld";
 
 export function generateStaticParams() {
   return GUIDES.map(({ slug }) => ({ slug }));
@@ -43,9 +44,30 @@ export async function generateMetadata({
 
 export default function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<GuideSkeleton />}>
       <GuideContent params={params} />
     </Suspense>
+  );
+}
+
+function GuideSkeleton() {
+  return (
+    <Page aria-busy="true" className="pt-0 md:pt-0">
+      <Container className="grid max-w-4xl gap-6 pt-10 md:pt-16">
+        <Skeleton className="h-5 w-24" />
+        <Skeleton className="h-14 w-full max-w-3xl" />
+        <Skeleton className="h-4 w-28" />
+        <Skeleton className="aspect-16/10 w-full rounded-2xl" />
+      </Container>
+      <Container className="max-w-4xl">
+        <div className="grid max-w-[68ch] gap-4 py-12 md:py-16">
+          <Skeleton className="h-9 w-2/3" />
+          <Skeleton className="h-5 w-full" />
+          <Skeleton className="h-5 w-full" />
+          <Skeleton className="h-5 w-5/6" />
+        </div>
+      </Container>
+    </Page>
   );
 }
 
@@ -84,8 +106,8 @@ async function GuideContent({ params }: { params: Promise<{ slug: string }> }) {
 
   return (
     <Page className="pt-0 md:pt-0">
-      <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
-      {faqSchema && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}
+      <script type="application/ld+json">{jsonLd(articleSchema)}</script>
+      {faqSchema && <script type="application/ld+json">{jsonLd(faqSchema)}</script>}
       <BreadcrumbSchema
         items={[
           { name: "Home", path: "/" },
@@ -188,9 +210,7 @@ async function GuideContent({ params }: { params: Promise<{ slug: string }> }) {
                     <span className="text-xs font-medium text-muted-foreground tabular-nums">
                       {formatPostDate(item.published)}
                     </span>
-                    <h3
-                      className="text-[1.25rem]! leading-[1.29]! font-medium tracking-normal text-balance text-foreground"
-                    >
+                    <h3 className="text-[1.25rem]! leading-[1.29]! font-medium tracking-normal text-balance text-foreground">
                       {item.title}
                     </h3>
                     <span className="mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-[#F66101] py-0.5 pr-0.5 pl-3 text-xs font-medium text-white">

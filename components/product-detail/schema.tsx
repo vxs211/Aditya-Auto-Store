@@ -1,4 +1,5 @@
 import { shopConfig } from "@/lib/config";
+import { jsonLd } from "@/lib/seo/json-ld";
 import type { Image } from "@/lib/media/types";
 import type { Money } from "@/lib/money/types";
 
@@ -64,5 +65,5 @@ export function ProductSchema({ product }: ProductSchemaProps) {
     sku: product.offerCount === 1 ? product.sku : undefined,
   };
 
-  return <script type="application/ld+json">{JSON.stringify(schema)}</script>;
+  return <script type="application/ld+json">{jsonLd(schema)}</script>;
 }

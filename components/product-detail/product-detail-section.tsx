@@ -12,6 +12,7 @@ import {
   ProductForm,
   ProductFormOptions,
   ProductFormPrice,
+  ProductFormStock,
 } from "@/components/product-detail/product-form";
 import { ProductInfoOptions } from "@/components/product-detail/product-info";
 import { ProductMedia } from "@/components/product-detail/product-media";
@@ -43,10 +44,11 @@ import { type SelectedOptions } from "@/lib/product/types";
 import type { ProductDetails, ProductVariant } from "@/lib/product/types";
 
 // The site's display face, so the PDP title reads with the homepage and nav.
+// One rule for every product; per-model collections are not part of the product payload.
 function BreadcrumbRow({ product }: { product: ProductDetails }) {
   const trail = [
     { name: "Home", path: "/" },
-    { name: product.category?.name ?? "Products", path: "/collections/all" },
+    { name: "Products", path: "/collections/all" },
     { name: product.title },
   ];
   return (
@@ -177,7 +179,9 @@ function ProductInfoArea({
               compareAtAmount={product.compareAtPriceRange?.minVariantPrice.amount}
             />
           ) : null}
-          {product.hasUniformPricing ? <ProductStockDetails availableForSale={allInStock} /> : null}
+          {product.hasUniformPricing && (singleVariant || uniformStock) ? (
+            <ProductStockDetails availableForSale={allInStock} />
+          ) : null}
         </div>
 
         {singleVariant ? (
@@ -266,12 +270,17 @@ function ProductInfoContent({
         {!product.hasUniformPricing ? (
           <div className="mt-2" data-slot="product-info-price">
             {priceSlot ?? <ProductFormPrice fallbackVariant={fallbackVariant} />}
-            <ProductStockDetails
-              availableForSale={
+            <ProductFormStock
+              fallbackAvailable={
                 product.defaultVariant?.availableForSale ?? product.availableForSale
               }
             />
           </div>
+        ) : null}
+        {product.hasUniformPricing && !product.allVariantsInStock && product.variantsCount > 1 ? (
+          <ProductFormStock
+            fallbackAvailable={product.defaultVariant?.availableForSale ?? product.availableForSale}
+          />
         ) : null}
         <div className="grid gap-10" id="buy-box">
           {hasOptions ? <ProductFormOptions handle={product.handle} /> : null}
@@ -459,7 +468,7 @@ export function ProductDetailSkeleton() {
       <div className="lg:col-span-6">
         {/* Media blocks stay static; a pulsing skeleton in the LCP slot flashes harder than an empty image canvas. */}
         <div className="grid gap-5 lg:hidden">
-          <div className="-mx-5 aspect-square w-[calc(100%+2.5rem)] bg-accent" />
+          <div className="-mx-4 aspect-square w-[calc(100%+2rem)] bg-accent md:aspect-auto md:h-104" />
           <div aria-hidden="true" className="h-1.5" />
         </div>
         <div className="hidden gap-3 lg:grid lg:grid-cols-[3.5rem_1fr]">

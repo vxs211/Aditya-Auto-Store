@@ -18,7 +18,6 @@ import { isCustomerLoggedIn } from "@/lib/auth/server";
 import { shopConfig } from "@/lib/config";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
 
-
 const TITLE = "My account";
 const DESCRIPTION =
   "Sign in or create an account to see your orders, update your profile and manage saved delivery addresses.";
@@ -77,7 +76,7 @@ export default function AccountLandingPage() {
             <p className="text-label font-medium tracking-[0.2em] text-muted-foreground uppercase">
               Your account
             </p>
-            <SectionHeading align="center" title="Manage your account" />
+            <SectionHeading as="h1" align="center" title="Manage your account" />
             <p className="max-w-xl text-body text-pretty text-muted-foreground">
               View orders, update your profile, manage addresses, or track a recent order, all in
               one place.
@@ -130,9 +129,7 @@ export default function AccountLandingPage() {
 
           <div className="grid gap-5 rounded-2xl bg-white p-6 shadow-card sm:p-10 md:flex md:items-center md:justify-between">
             <div className="grid max-w-2xl gap-2">
-              <h2 className="text-2xl">
-                New to {shopConfig.site.name}?
-              </h2>
+              <h2 className="text-2xl">New to {shopConfig.site.name}?</h2>
               <p className="text-body text-pretty text-muted-foreground">
                 Create an account to see your orders and save your delivery addresses. Sign in with
                 your email; if you are new, your account is created the first time.
@@ -207,9 +204,7 @@ function TileText({
         />
       </span>
       <span className="grid gap-1 px-1 pb-1">
-        <h3
-          className="text-lg leading-[1.29] font-medium tracking-normal text-foreground"
-        >
+        <h3 className="text-lg leading-[1.29] font-medium tracking-normal text-foreground">
           {title}
         </h3>
         <p className="text-small text-pretty text-muted-foreground">{body}</p>

@@ -18,11 +18,7 @@ export function AgentButton({ brands }: { brands: ShoppingBrand[] }) {
     const show = window.setTimeout(() => {
       if (!engaged.current) setGreeting(true);
     }, 5000);
-    const hide = window.setTimeout(() => setGreeting(false), 14_000);
-    return () => {
-      window.clearTimeout(show);
-      window.clearTimeout(hide);
-    };
+    return () => window.clearTimeout(show);
   }, []);
   useEffect(() => {
     if (!vehicleSelected) return;
@@ -49,7 +45,7 @@ export function AgentButton({ brands }: { brands: ShoppingBrand[] }) {
       )}
       {greeting && !vehicleSelected && (
         <button
-          className="absolute right-full mr-3 w-max max-w-56 animate-in cursor-pointer rounded-2xl rounded-br-sm bg-background px-4 py-3 text-left text-sm font-medium text-foreground shadow-lg fade-in slide-in-from-right-2 duration-300 motion-reduce:animate-none"
+          className="absolute right-full mr-2 w-max max-w-44 animate-in cursor-pointer rounded-2xl rounded-br-sm bg-background px-3 py-2 text-left text-xs lg:mr-3 lg:max-w-56 lg:px-4 lg:py-3 lg:text-sm font-medium text-foreground shadow-lg fade-in slide-in-from-right-2 duration-300 motion-reduce:animate-none"
           onClick={toggle}
           type="button"
         >
@@ -59,14 +55,14 @@ export function AgentButton({ brands }: { brands: ShoppingBrand[] }) {
       <button
         ref={triggerRef}
         aria-expanded={open}
-        className="bar-round flex size-16 cursor-pointer items-center justify-center border-4 border-white bg-primary text-white shadow-lg transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="bar-round flex size-11 cursor-pointer items-center justify-center border-2 border-white lg:size-14 bg-primary text-white shadow-lg transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         onClick={toggle}
         onFocus={mount}
         onPointerEnter={mount}
         onTouchStart={mount}
         type="button"
       >
-        <MessageSquareTextIcon className="size-7 stroke-[1.75]" />
+        <MessageSquareTextIcon className="size-5 stroke-[1.75] lg:size-6" />
         <span className="sr-only">Chat with shopping assistant</span>
       </button>
       {mounted && (

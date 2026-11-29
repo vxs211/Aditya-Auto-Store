@@ -21,13 +21,13 @@ export function BlogThumb({
   return (
     <div
       className={cn(
-        "relative overflow-hidden bg-muted",
+        "relative overflow-hidden bg-white",
         compact ? "aspect-3/2" : "aspect-16/10",
         className,
       )}
     >
       <Image
-        alt=""
+        alt={guide.title}
         className="absolute top-5 left-5 h-6 w-auto"
         height={24}
         src="/brand/aditya-logo-horizontal-orange-cropped.svg"

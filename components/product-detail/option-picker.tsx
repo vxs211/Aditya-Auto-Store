@@ -30,7 +30,9 @@ export function OptionPicker({
               : value.selected
                 ? "font-medium border-foreground text-foreground starting:border-border starting:text-muted-foreground"
                 : "font-normal border-border text-muted-foreground hover:border-foreground hover:text-foreground",
-            value.exists && !value.available && "border-dashed line-through",
+            value.exists && !value.available && "line-through",
+            value.exists && !value.available && !value.selected && "border-dashed",
+            value.selected && "bg-[#fff1e8]",
           );
 
           // Invisible medium-weight twin reserves the bold width so pills don't shift on selection.

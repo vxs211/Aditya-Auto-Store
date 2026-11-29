@@ -84,16 +84,13 @@ const SECTIONS: Section[] = [
   },
   {
     heading: "Shipping and delivery",
-    points: [
-      "If you have a problem with a delivery, call or message us and we will help.",
-      "Please check your parcel when it arrives and tell us about any damage within the time given in our return and refund policy.",
-    ],
+    points: ["If you have a problem with a delivery, call or message us and we will help."],
   },
   {
     heading: "Returns and refunds",
     points: [
       "Our return and refund policy explains how returns, exchanges and refunds work.",
-      "Approved refunds are paid to the original payment method within 7 to 10 business days of us receiving the returned item.",
+      "Approved refunds are paid to the original payment method within 7 to 10 business days of approval.",
     ],
   },
   {
@@ -143,6 +140,19 @@ export default function TermsPage() {
               <PolicyCard heading={heading} key={heading} number={index + 1}>
                 {intro && <p className="text-body text-pretty text-muted-foreground">{intro}</p>}
                 {points && <CheckList points={points} />}
+                {heading === "Shipping and delivery" && (
+                  <p className="text-body text-pretty text-muted-foreground">
+                    Please check your parcel when it arrives. Damage must be reported as set out in
+                    our{" "}
+                    <Link
+                      className="font-medium text-foreground underline underline-offset-4"
+                      href="/return-policy"
+                    >
+                      return and refund policy
+                    </Link>
+                    .
+                  </p>
+                )}
               </PolicyCard>
             ))}
           </div>

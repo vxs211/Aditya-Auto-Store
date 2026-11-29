@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/page-cards";
 import { shopConfig } from "@/lib/config";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
+import { jsonLd } from "@/lib/seo/json-ld";
 
 const TITLE = "Frequently asked questions";
 const DESCRIPTION =
@@ -80,7 +81,7 @@ const FAQS = [
   },
   {
     answer:
-      "Call or message us on WhatsApp with your order number and what is wrong, and we will help. Photos of the part make it quicker.",
+      "Call or message us on WhatsApp with your order number and what is wrong, and we will help. Photos of the part make it quicker. Damage must be reported as set out in our return and refund policy.",
     question: "Something arrived damaged or does not fit. What do I do?",
   },
   {
@@ -94,6 +95,30 @@ const FAQS = [
     question: "Where are you based, and when can I reach you?",
   },
 ];
+
+// Page names inside answers become links, so shoppers go straight there.
+const ANSWER_LINKS: Record<string, string> = {
+  "return and refund policy": "/return-policy",
+  "Shop by model": "/collections",
+  "Track your order": "/track-order",
+};
+const ANSWER_LINK_PATTERN = new RegExp(`(${Object.keys(ANSWER_LINKS).join("|")})`);
+
+function LinkedAnswer({ text }: { text: string }) {
+  return text.split(ANSWER_LINK_PATTERN).map((part, index) =>
+    ANSWER_LINKS[part] ? (
+      <Link
+        className="font-medium text-foreground underline underline-offset-4"
+        href={ANSWER_LINKS[part]}
+        key={index}
+      >
+        {part}
+      </Link>
+    ) : (
+      part
+    ),
+  );
+}
 
 const FAQ_SCHEMA = {
   "@context": "https://schema.org",
@@ -109,7 +134,7 @@ export default function FaqPage() {
   const { phone, whatsapp } = shopConfig.contact;
   return (
     <Page className="pt-0 md:pt-0">
-      <script type="application/ld+json">{JSON.stringify(FAQ_SCHEMA)}</script>
+      <script type="application/ld+json">{jsonLd(FAQ_SCHEMA)}</script>
       <PageHero eyebrow="FAQ" title="Questions, answered">
         Fitment, material, bulk orders and support. If yours is not here, message us.
       </PageHero>
@@ -127,7 +152,7 @@ export default function FaqPage() {
                   {question}
                 </AccordionTrigger>
                 <AccordionContent className="max-w-prose text-base/relaxed text-pretty text-muted-foreground">
-                  {answer}
+                  <LinkedAnswer text={answer} />
                 </AccordionContent>
               </AccordionItem>
             ))}

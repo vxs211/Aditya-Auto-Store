@@ -212,7 +212,6 @@ export function CollectionFilterSidebar({ filters, priceRange }: CollectionFilte
                   return (
                     <FilterOption
                       key={value.id}
-                      count={value.count}
                       href={buildToggleHref(state, value.input)}
                       label={value.label}
                       pending={isPending && isSelected}
@@ -287,7 +286,6 @@ function FilterBadge({ href, label, onRemove }: FilterBadgeProps) {
 }
 
 interface FilterOptionProps {
-  count?: number;
   href: string;
   label: string;
   onClick: MouseEventHandler<HTMLAnchorElement>;
@@ -295,7 +293,7 @@ interface FilterOptionProps {
   selected: boolean;
 }
 
-function FilterOption({ count, href, label, onClick, pending, selected }: FilterOptionProps) {
+function FilterOption({ href, label, onClick, pending, selected }: FilterOptionProps) {
   return (
     <Link
       aria-pressed={selected}
@@ -318,9 +316,6 @@ function FilterOption({ count, href, label, onClick, pending, selected }: Filter
         ) : null}
       </span>
       <span className="min-w-0 flex-1">{label}</span>
-      {count !== undefined && (
-        <span className="text-xs font-normal text-muted-foreground tabular-nums">{count}</span>
-      )}
     </Link>
   );
 }

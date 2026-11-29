@@ -265,7 +265,7 @@ function Carousel({
   }, [container]);
   return (
     <div className="grid gap-5">
-      <div className="relative -mx-5">
+      <div className="relative -mx-4">
         <div
           ref={setContainer}
           className="relative overflow-x-auto flex snap-x snap-mandatory overscroll-x-contain scrollbar-hide"
@@ -277,7 +277,7 @@ function Carousel({
             return (
               <div
                 key={mediaKey(item)}
-                className="relative shrink-0 w-full snap-start snap-always overflow-hidden aspect-square bg-wash"
+                className="relative shrink-0 w-full snap-start snap-always overflow-hidden aspect-square md:aspect-auto md:h-104 bg-wash"
               >
                 {item.type === "video" ? (
                   <MediaVideo item={item} priority={priority} />
@@ -371,7 +371,7 @@ export function ProductMedia({
           title={title}
         >
           {colorImage ? (
-            <div className="relative w-full shrink-0 snap-start snap-always overflow-hidden aspect-square bg-wash">
+            <div className="relative w-full shrink-0 snap-start snap-always overflow-hidden aspect-square md:aspect-auto md:h-104 bg-wash">
               <LightboxTrigger image={colorImage}>
                 <MediaImage
                   fit="contain"

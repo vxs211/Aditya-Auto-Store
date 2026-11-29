@@ -56,6 +56,9 @@ progress.txt
 # opensrc - source code for packages
 opensrc/
 
+# Graphify output
+graphify-out/
+
 # Impeccable design skill (local only)
 .agents/skills/impeccable/
 .claude/skills/impeccable

@@ -84,11 +84,12 @@ async function SearchParamsRead({ searchParams }: { searchParams: Promise<unknow
 
 export function CollectionDetailSkeleton() {
   return (
-    <Page aria-busy="true" className="pt-2.5 md:pt-10">
+    <Page aria-busy="true" className="pt-12 sm:pt-16 lg:pt-24">
       <Container>
         <Sections className="gap-5">
-          <div className="grid gap-2.5">
-            <Skeleton className="h-9 w-64 sm:h-10 md:h-12 md:w-80" />
+          <div className="grid justify-items-center gap-3">
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-10 w-64 md:h-12 md:w-80" />
             <Skeleton className="h-4 w-full max-w-xl" />
           </div>
           <BrowseFallback />

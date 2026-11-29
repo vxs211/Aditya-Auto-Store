@@ -103,23 +103,29 @@ export default function ContactPage() {
             <p className="text-label font-medium tracking-[0.2em] text-muted-foreground uppercase">
               Contact us
             </p>
-            <SectionHeading align="center" title="We're here to help" />
+            <SectionHeading as="h1" align="center" title="We're here to help" />
             <p className="max-w-xl text-body text-pretty text-muted-foreground">
               Message us about a part, a fitment, or a bulk order, and we will get back to you.
             </p>
           </div>
-          {whatsapp && (
+          {(whatsapp || telHref) && (
             <div className="flex flex-wrap justify-center gap-3">
-              <Button
-                className={PRIMARY_PILL}
-                render={
-                  <a href={`https://wa.me/${whatsapp}`} rel="noopener noreferrer" target="_blank" />
-                }
-                size="lg"
-              >
-                <WhatsAppIcon className="size-5" />
-                Chat on WhatsApp
-              </Button>
+              {whatsapp && (
+                <Button
+                  className={PRIMARY_PILL}
+                  render={
+                    <a
+                      href={`https://wa.me/${whatsapp}`}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    />
+                  }
+                  size="lg"
+                >
+                  <WhatsAppIcon className="size-5" />
+                  Chat on WhatsApp
+                </Button>
+              )}
               {telHref && (
                 <Button
                   className={WHITE_PILL}

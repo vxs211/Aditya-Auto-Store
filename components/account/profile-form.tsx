@@ -59,6 +59,8 @@ export function ProfileForm({
               setSaved(false);
             }}
             autoComplete="given-name"
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? "profile-error" : undefined}
           />
         </div>
         <div className="grid gap-1.5">
@@ -72,6 +74,8 @@ export function ProfileForm({
               setSaved(false);
             }}
             autoComplete="family-name"
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? "profile-error" : undefined}
           />
         </div>
       </div>
@@ -82,7 +86,7 @@ export function ProfileForm({
       </div>
 
       {error ? (
-        <p role="alert" className="text-sm text-destructive">
+        <p id="profile-error" role="alert" className="text-sm text-destructive">
           {error}
         </p>
       ) : null}
@@ -91,9 +95,9 @@ export function ProfileForm({
         <Button type="submit" disabled={isPending}>
           {isPending ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : labels.save}
         </Button>
-        {saved ? (
-          <span className="text-sm text-muted-foreground">{labels.profileUpdated}</span>
-        ) : null}
+        <span role="status" className="text-sm text-muted-foreground">
+          {saved ? labels.profileUpdated : null}
+        </span>
       </div>
     </form>
   );

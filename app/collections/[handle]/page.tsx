@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { Suspense } from "react";
 
 import { CollectionResults } from "@/components/collections/browse";
 import {
@@ -17,12 +19,21 @@ export async function generateMetadata({
   return getCollectionMetadata(handle);
 }
 
+// Metadata reads the URL handle; this marker lets Next prefetch the rest of the page without blocking on it.
+async function MetadataMarker() {
+  await connection();
+  return null;
+}
+
 export default function CollectionPage({
   params,
   searchParams,
 }: PageProps<"/collections/[handle]">) {
   return (
     <CollectionBrowseBoundary>
+      <Suspense>
+        <MetadataMarker />
+      </Suspense>
       <DefaultCollectionResults params={params} searchParams={searchParams} />
     </CollectionBrowseBoundary>
   );
