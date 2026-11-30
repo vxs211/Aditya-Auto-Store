@@ -82,6 +82,7 @@ export function ReviewShowcase({ reviews }: { reviews: ShowcaseReview[] }) {
       >
         <ul
           className={cn("absolute top-0 left-1/2 h-full w-0", SLIDE)}
+          role="presentation"
           style={{ transform: `translateX(calc(var(--pitch) * ${-index - 0.5}))` }}
         >
           {slots.map((i) => {
@@ -92,6 +93,7 @@ export function ReviewShowcase({ reviews }: { reviews: ShowcaseReview[] }) {
               <li
                 className="absolute top-0 grid h-full place-items-center"
                 key={i}
+                role="presentation"
                 style={{ left: `calc(var(--pitch) * ${i})`, width: "var(--pitch)" }}
               >
                 <button

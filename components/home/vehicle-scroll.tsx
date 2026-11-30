@@ -82,7 +82,7 @@ export function VehicleScroll({
                     alt={vehicle.image.alt}
                     className="object-contain mix-blend-multiply"
                     fill
-                    sizes="(min-width: 768px) 42rem, 100vw"
+                    sizes="(min-width: 768px) 42rem, calc(100vw - 2rem)"
                     src={vehicle.image.url}
                   />
                 </div>
