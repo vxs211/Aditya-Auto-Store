@@ -14,7 +14,7 @@ import { buildAlternates, buildOpenGraph } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Collections";
-  const description = "Browse products by collection.";
+  const description = "Browse scooter accessories by brand and model: crash guards, footrests, floor mats and seat covers made to fit.";
   return {
     title,
     description,

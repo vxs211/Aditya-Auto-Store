@@ -24,11 +24,14 @@ import type {
   ShopifyVariant,
 } from "@/lib/shopify/transforms/product/types";
 
-export function transformImage(image: ShopifyImage | null | undefined): Image | null {
+export function transformImage(
+  image: ShopifyImage | null | undefined,
+  fallbackAlt?: string,
+): Image | null {
   if (!image) return null;
   return {
     url: image.url,
-    altText: image.altText ?? "",
+    altText: image.altText || fallbackAlt || "",
     width: image.width ?? 0,
     height: image.height ?? 0,
   };
@@ -43,7 +46,7 @@ function extractMediaFromProduct(product: ShopifyProduct): {
 
   for (const node of flattenConnection<ShopifyMediaNode>(product.media)) {
     if (node.__typename === "MediaImage") {
-      const img = transformImage(node.image);
+      const img = transformImage(node.image, product.title);
       if (img) images.push(img);
     } else if (node.__typename === "Video") {
       const mp4Sources = node.sources.filter((s) => s.mimeType.startsWith("video/mp4"));
@@ -175,8 +178,8 @@ function transformProductCard(
     id: product.id,
     handle: product.handle,
     title: product.title,
-    featuredImage: transformImage(matchedVariant?.image ?? product.featuredImage),
-    images: product.images.nodes.map(transformImage).filter((image): image is Image => image !== null),
+    featuredImage: transformImage(matchedVariant?.image ?? product.featuredImage, product.title),
+    images: product.images.nodes.map((image) => transformImage(image, product.title)).filter((image): image is Image => image !== null),
     price: product.priceRange.minVariantPrice,
     maxPrice: product.priceRange.maxVariantPrice,
     compareAtPrice: product.compareAtPriceRange.minVariantPrice,
@@ -219,13 +222,14 @@ export function transformShopifyProductDetails(product: ShopifyProduct): Product
     id: product.id,
     handle: product.handle,
     title: product.title,
-    featuredImage: transformImage(product.featuredImage),
+    featuredImage: transformImage(product.featuredImage, product.title),
     price: product.priceRange.minVariantPrice,
     maxPrice: product.priceRange.maxVariantPrice,
     compareAtPrice: product.compareAtPriceRange.minVariantPrice,
     vendor: product.vendor || undefined,
     availableForSale: product.availableForSale,
     isGiftCard: product.isGiftCard,
+    tags: product.tags,
     adjacentVariants: product.adjacentVariants.map(transformVariant),
     allVariantsInStock:
       !product.encodedVariantExistence ||

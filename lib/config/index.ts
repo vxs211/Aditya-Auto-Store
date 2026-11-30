@@ -15,16 +15,16 @@ export const shopConfig = {
   analytics: {
     shopify: {
       consent: {
-        isEnabled: false,
+        isEnabled: true,
         mode: "default-banner",
       },
-      isEnabled: false,
+      isEnabled: true,
     },
     speedInsights: {
-      isEnabled: false,
+      isEnabled: true,
     },
     vercel: {
-      isEnabled: false,
+      isEnabled: true,
     },
   },
   // TODO(owner): real announcements, for example a bulk-order offer once the discount is set.

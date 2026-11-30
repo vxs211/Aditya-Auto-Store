@@ -13,6 +13,7 @@ export default function robots(): MetadataRoute.Robots {
           "/account",
           "/login",
           "/search",
+          "/api/",
           "/*/cart",
           "/*/account",
           "/*/login",

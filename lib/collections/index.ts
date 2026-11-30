@@ -16,7 +16,7 @@ export function describeCollection(collection: Collection): string {
   return (
     summarizeText(collection.seo.description) ||
     summarizeText(collection.description) ||
-    `Shop ${collection.title} at ${shopConfig.site.name}: browse products, compare prices, and check availability.`
+    `Shop ${collection.title} accessories made to fit your scooter at ${shopConfig.site.name}: browse products, compare prices, and check availability.`
   );
 }
 

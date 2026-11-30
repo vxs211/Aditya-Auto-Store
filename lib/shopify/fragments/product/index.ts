@@ -63,6 +63,7 @@ export const PRODUCT_FRAGMENT = gql(
         currencyCode
       }
     }
+    tags
     compareAtPriceRange {
       minVariantPrice {
         amount

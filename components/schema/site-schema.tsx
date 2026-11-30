@@ -2,18 +2,22 @@ import { shopConfig } from "@/lib/config";
 import { jsonLd } from "@/lib/seo/json-ld";
 
 function buildSiteSchema() {
-  const sameAs = Object.values(shopConfig.social).filter(Boolean);
+  // Skip placeholder search-result links; they are not profile pages.
+  const sameAs = Object.values(shopConfig.social).filter(
+    (url): url is string => Boolean(url) && !/\/search/.test(url as string),
+  );
   const { address, phone } = shopConfig.contact;
   return [
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
+      "@type": ["Organization", "AutoPartsStore"],
       name: shopConfig.site.name,
+      foundingDate: "2006",
       url: shopConfig.site.url,
       logo: `${shopConfig.site.url}/icons/icon-512.png`,
       ...(sameAs.length > 0 && { sameAs }),
       ...(phone && { telephone: phone }),
-      ...(address && { address: { "@type": "PostalAddress", streetAddress: address, addressCountry: shopConfig.localization.country } }),
+      ...(address && { address: { "@type": "PostalAddress", streetAddress: address, addressLocality: "Ahmedabad", addressRegion: "Gujarat", addressCountry: shopConfig.localization.country } }),
     },
     {
       "@context": "https://schema.org",
@@ -35,7 +39,7 @@ export function SiteSchema() {
   return (
     <>
       {schemas.map((schema) => (
-        <script key={schema["@type"]} type="application/ld+json">
+        <script key={String(schema["@type"])} type="application/ld+json">
           {jsonLd(schema)}
         </script>
       ))}

@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   images: {
-    deviceSizes: [1320, 1920],
+    deviceSizes: [480, 640, 828, 1080, 1320, 1920],
     imageSizes: [],
     minimumCacheTTL: 31536000,
     remotePatterns: [
@@ -24,10 +24,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/pages/contact", destination: "/contact", permanent: false },
-      { source: "/policies/refund-policy", destination: "/return-policy", permanent: false },
-      { source: "/policies/terms-of-service", destination: "/terms", permanent: false },
-      { source: "/blogs/news", destination: "/guides", permanent: false },
+      { source: "/pages/contact", destination: "/contact", permanent: true },
+      { source: "/policies/refund-policy", destination: "/return-policy", permanent: true },
+      { source: "/policies/terms-of-service", destination: "/terms", permanent: true },
+      { source: "/blogs/news", destination: "/guides", permanent: true },
       { source: "/blogs/news/:slug", destination: "/guides", permanent: false },
     ];
   },

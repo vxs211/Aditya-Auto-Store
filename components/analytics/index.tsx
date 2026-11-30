@@ -1,12 +1,15 @@
 import type { ShopifyScriptsI18n, ShopifyScriptsShop } from "@shopify/hydrogen";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { isShopifyScriptsEnabled, shopConfig } from "@/lib/config";
 
 import { ShopifyScriptsTracker } from "./shopify-client";
+import { WhatsAppClickTracker } from "./whatsapp-click-tracker";
 
 export function AnalyticsComponents() {
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
   const i18n: ShopifyScriptsI18n = {
     country: shopConfig.localization.country,
     language: shopConfig.localization.language,
@@ -21,6 +24,8 @@ export function AnalyticsComponents() {
     <>
       {shopConfig.analytics.vercel.isEnabled && <Analytics />}
       {shopConfig.analytics.speedInsights.isEnabled && <SpeedInsights />}
+      {gtmId ? <GoogleTagManager gtmId={gtmId} /> : null}
+      <WhatsAppClickTracker />
       {isShopifyScriptsEnabled && <ShopifyScriptsTracker i18n={i18n} shop={shop} />}
     </>
   );

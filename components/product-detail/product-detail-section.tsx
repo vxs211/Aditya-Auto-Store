@@ -15,6 +15,7 @@ import {
   ProductFormStock,
 } from "@/components/product-detail/product-form";
 import { ProductInfoOptions } from "@/components/product-detail/product-info";
+import { ProductMadeWith } from "@/components/product-detail/product-made-with";
 import { ProductMedia } from "@/components/product-detail/product-media";
 import { ProductPrice } from "@/components/product-detail/product-price";
 import { ProductSchema } from "@/components/product-detail/schema";
@@ -107,7 +108,8 @@ export function ProductDetailSection({
       />
       <BreadcrumbSchema
         items={[
-          { name: shopConfig.site.name, path: "/" },
+          { name: "Home", path: "/" },
+          { name: "Products", path: "/collections/all" },
           { name: product.title, path: `/products/${product.handle}` },
         ]}
       />
@@ -171,6 +173,7 @@ function ProductInfoArea({
           <h1 className="mt-1.5 text-h2 text-balance wrap-anywhere text-foreground">
             {product.title}
           </h1>
+          <ProductMadeWith tags={product.tags} />
           {product.hasUniformPricing ? (
             <ProductPrice
               className="mt-2"

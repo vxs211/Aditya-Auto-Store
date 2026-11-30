@@ -19,6 +19,15 @@ interface ProductSchemaData {
   vendor?: string;
 }
 
+// Mirrors /return-policy: returns accepted within 3 days of delivery.
+const returnPolicy = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "IN",
+  merchantReturnDays: 3,
+  merchantReturnLink: `${shopConfig.site.url}/return-policy`,
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+};
+
 interface ProductSchemaProps {
   product: ProductSchemaData;
 }
@@ -49,6 +58,8 @@ export function ProductSchema({ product }: ProductSchemaProps) {
       ? {
           "@type": "Offer",
           availability,
+          itemCondition: "https://schema.org/NewCondition",
+          hasMerchantReturnPolicy: returnPolicy,
           price: minVariantPrice.amount,
           priceCurrency: product.currencyCode,
           url,
@@ -56,6 +67,7 @@ export function ProductSchema({ product }: ProductSchemaProps) {
       : {
           "@type": "AggregateOffer",
           availability,
+          itemCondition: "https://schema.org/NewCondition",
           highPrice: maxVariantPrice.amount,
           lowPrice: minVariantPrice.amount,
           offerCount: product.offerCount,

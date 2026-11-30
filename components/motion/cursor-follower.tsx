@@ -27,7 +27,7 @@ export function CursorFollower() {
     function hide() {
       element!.style.opacity = "0";
     }
-    window.addEventListener("pointermove", move);
+    window.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerleave", hide);
     window.addEventListener("blur", hide);
     return () => {

@@ -34,6 +34,7 @@ async function renderStatic(): Promise<Response> {
     "/",
     "/about",
     "/collections",
+    "/collections/all",
     "/contact",
     "/faq",
     "/return-policy",
