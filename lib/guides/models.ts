@@ -23,7 +23,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "Activa 6G",
         paragraphs: [
-          "The [front mud guard bumper](/products/activa-6g-front-mud-guard-bumper) is ₹814, the [side crash guard kit](/products/activa-6g-side-crash-guard-right-and-left-kit) ₹1,035, the [rear guard with fitting](/products/activa-6g-all-round-guard-with-fitting) ₹1,678 and the [floor mat](/products/activa-6g-floor-mat) ₹461. The [accessories kit](/products/activa-6g-accessories-kit) is ₹3,552.",
+          "Compare the [front mud guard bumper](/products/activa-6g-front-mud-guard-bumper), [side crash guard kit](/products/activa-6g-side-crash-guard-right-and-left-kit), [rear guard with fitting](/products/activa-6g-all-round-guard-with-fitting), [floor mat](/products/activa-6g-floor-mat) and [accessories kit](/products/activa-6g-accessories-kit). Check each product page for current prices.",
         ],
       },
       {
@@ -52,7 +52,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "Parts or the kit",
         paragraphs: [
-          "The four parts come to ₹3,988 separately. The [Activa 6G Accessories Kit](/products/activa-6g-accessories-kit) is ₹3,552. Open the kit's page to see what it includes.",
+          "Compare the current prices of the individual parts with the [Activa 6G Accessories Kit](/products/activa-6g-accessories-kit). Open the kit's page to see what it includes.",
         ],
       },
       {

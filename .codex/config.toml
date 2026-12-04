@@ -7,3 +7,13 @@ args = [
 
 [mcp_servers.shopify-dev-mcp.env]
 OPT_OUT_INSTRUMENTATION = "true"
+
+[mcp_servers.illustrator-mcp]
+command = "sh"
+args = [
+    "-c",
+    'cd "$HOME" && exec npx -y illustrator-mcp-server',
+]
+
+[mcp_servers.penpot]
+url = "https://design.penpot.app/mcp/stream"

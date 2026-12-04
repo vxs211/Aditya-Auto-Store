@@ -58,6 +58,14 @@ async function renderShard(
   const { items } = await getShopifySitemapPage(type, page);
 
   const entries = items
+    .filter((item) => {
+      const pathname = item.pathname ?? `/${segment}/${item.handle}`;
+      return (
+        pathname !== "/pages/contact" &&
+        pathname !== "/blogs/news" &&
+        !pathname.startsWith("/blogs/news/")
+      );
+    })
     .map((item) => {
       const loc = escapeXml(toAbsoluteUrl(item.pathname ?? `/${segment}/${item.handle}`));
       const lastmod = escapeXml(item.updatedAt);

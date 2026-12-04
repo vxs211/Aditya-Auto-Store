@@ -86,7 +86,6 @@ async function GuideContent({ params }: { params: Promise<{ slug: string }> }) {
     "@context": "https://schema.org",
     "@type": "Article",
     author: organization,
-    dateModified: guide.published,
     datePublished: guide.published,
     description: guide.description,
     headline: guide.title,

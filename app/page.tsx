@@ -19,7 +19,7 @@ import { buildAlternates, buildOpenGraph } from "@/lib/seo";
 const DESCRIPTION = shopConfig.site.description;
 
 export const metadata: Metadata = {
-  title: "Scooter accessories made to fit",
+  title: "Scooter Accessories | Aditya Auto Accessories",
   description: DESCRIPTION,
   alternates: buildAlternates({ pathname: "/" }),
   openGraph: buildOpenGraph({

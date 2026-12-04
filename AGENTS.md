@@ -163,4 +163,6 @@ Default to none. A comment is one line stating a hidden constraint, an upstream 
 
 ## Orchestration
 
+After substantial SEO, content, indexing, domain, or performance changes, update `docs/marketing/seo-strategy.md` with the status and verification.
+
 Claude supervises, Codex executes. Follow `ORCHESTRATION.md`, `TASKS.md`, `REPORT.md`, and `CODEX_ADVISOR.md`.

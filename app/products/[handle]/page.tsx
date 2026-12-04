@@ -31,6 +31,8 @@ async function buildProductMetadata(handle: string, canonicalPath: string): Prom
     handle,
   });
   if (!product) notFound();
+  const description =
+    product.seo.description?.trim() || `Shop ${product.title} at ${shopConfig.site.name}.`;
   const images = product.featuredImage
     ? [
         {
@@ -43,20 +45,20 @@ async function buildProductMetadata(handle: string, canonicalPath: string): Prom
     : ["/og-default.png"];
   return {
     title: product.seo.title,
-    description: product.seo.description,
+    description,
     alternates: buildAlternates({
       pathname: canonicalPath,
     }),
     openGraph: buildOpenGraph({
       title: product.seo.title,
-      description: product.seo.description,
+      description,
       url: canonicalPath,
       images,
     }),
     twitter: {
       card: "summary_large_image",
       title: product.seo.title,
-      description: product.seo.description,
+      description,
       images,
     },
   };

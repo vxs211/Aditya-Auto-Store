@@ -153,7 +153,7 @@ export const MORE_GUIDES: GuideDraft[] = [
       {
         heading: "Kit or single parts",
         paragraphs: [
-          "A kit usually works out cheaper than buying the parts one by one. For the Activa 6G, the floor mat, side crash guard kit, front mud guard bumper and rear guard come to ₹3,988 separately, while the [Activa 6G Accessories Kit](/products/activa-6g-accessories-kit) is ₹3,552. Check the kit's page for what it includes.",
+          "Compare the current prices of the floor mat, side crash guard kit, front mud guard bumper and rear guard with the [Activa 6G Accessories Kit](/products/activa-6g-accessories-kit). Check the kit's page for what it includes.",
         ],
       },
       {

@@ -1,10 +1,9 @@
 import type { ShopConfig } from "./types";
 
-// Set NEXT_PUBLIC_SITE_URL to the public address (https://example.com, no trailing slash). It feeds canonical links, the sitemap, robots and structured data, so production must not fall back to localhost.
 const defaultUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  (process.env.NODE_ENV === "production"
+    ? "https://www.adityaautoaccessories.in"
     : "http://localhost:3100")
 ).replace(/\/+$/, "");
 
