@@ -10,6 +10,7 @@ import { useCallback, useState } from "react";
 import type { PredictiveSearchResult } from "@/lib/search/types";
 
 type HydrogenProduct = PredictiveSearchData["items"]["products"][number] & {
+  availableForSale: boolean;
   featuredImage: {
     altText?: string | null;
     height: number;
@@ -39,6 +40,7 @@ export function usePredictiveSearch() {
       ? null
       : {
           products: state.result.items.products.map((product) => ({
+            availableForSale: product.availableForSale,
             featuredImage: product.featuredImage
               ? {
                   altText: product.featuredImage.altText ?? "",
@@ -70,6 +72,7 @@ export function usePredictiveSearch() {
 
   return {
     activeIndex,
+    hasError: state.status === "error",
     isLoading: state.status === "loading",
     query: state.term,
     reset,

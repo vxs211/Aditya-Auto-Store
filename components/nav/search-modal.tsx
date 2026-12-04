@@ -95,7 +95,7 @@ const SEARCH_HINTS = [
 function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boolean }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
-  const { query, setQuery, results, isLoading, activeIndex, setActiveIndex, reset } =
+  const { query, setQuery, results, isLoading, hasError, activeIndex, setActiveIndex, reset } =
     usePredictiveSearch();
   const recentlyViewed = useRecentlyViewedProducts(open);
   const hasQuery = query.trim().length > 0;
@@ -106,6 +106,9 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
   useEffect(() => {
     requestAnimationFrame(() => inputRef.current?.focus());
   }, []);
+  useEffect(() => {
+    if (!open) reset();
+  }, [open, reset]);
   const navigate = useCallback(
     (href: string) => {
       router.push(href);
@@ -152,7 +155,7 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
       navigateToActiveItem();
     }
   }
-  const show = hasQuery ? results !== null || isLoading : products.length > 0;
+  const show = hasQuery ? results !== null || isLoading || hasError : products.length > 0;
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop className="data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 fixed inset-0 z-60 bg-black/30 backdrop-blur-sm" />
@@ -184,7 +187,7 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
                 maxLength={SEARCH_TERM_MAX_LENGTH}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
-                aria-expanded={!!results}
+                aria-expanded={show}
                 aria-controls="search-modal-results"
                 aria-activedescendant={
                   activeIndex >= 0 ? `search-modal-item-${activeIndex}` : undefined
@@ -220,6 +223,11 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
                 className="border-t border-border/30 scroll-fade-y max-h-[60vh] overflow-y-auto overscroll-contain"
               >
                 {hasQuery && isLoading && !results && <LoadingSkeleton />}
+                {hasQuery && hasError && (
+                  <div role="status" className="px-4 py-6 text-center text-sm text-foreground/70">
+                    Search is unavailable. Please try again.
+                  </div>
+                )}
 
                 {(!hasQuery || results) && (
                   <>
@@ -228,6 +236,7 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
                         {suggestions.map((suggestion, i) => (
                           <SuggestionChip
                             key={suggestion.text}
+                            id={`search-modal-item-${i}`}
                             suggestion={suggestion}
                             active={activeIndex === i}
                             onClick={() => {
@@ -247,6 +256,7 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
                         {products.map((product, i) => (
                           <ProductResult
                             key={product.id}
+                            id={`search-modal-item-${suggestions.length + i}`}
                             product={product}
                             active={activeIndex === suggestions.length + i}
                             onNavigate={navigate}
@@ -286,16 +296,19 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
 }
 
 function SuggestionChip({
+  id,
   suggestion,
   active,
   onClick,
 }: {
+  id: string;
   suggestion: SearchSuggestion;
   active: boolean;
   onClick: () => void;
 }) {
   return (
     <button
+      id={id}
       type="button"
       role="option"
       aria-selected={active}
@@ -314,16 +327,19 @@ function SuggestionChip({
 }
 
 function ProductResult({
+  id,
   product,
   active,
   onNavigate,
 }: {
+  id: string;
   product: PredictiveSearchProduct;
   active: boolean;
   onNavigate: (href: string) => void;
 }) {
   return (
     <button
+      id={id}
       type="button"
       role="option"
       aria-selected={active}
@@ -350,6 +366,9 @@ function ProductResult({
           currencyCode={product.price.currencyCode}
           className="text-sm text-foreground/70"
         />
+        {product.availableForSale === false && (
+          <span className="text-xs text-destructive"> Out of stock</span>
+        )}
       </div>
     </button>
   );

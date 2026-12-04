@@ -2,6 +2,7 @@ import type { Image } from "@/lib/media/types";
 import type { Money } from "@/lib/money/types";
 
 export interface PredictiveSearchProduct {
+  availableForSale?: boolean;
   featuredImage: Image | null;
   handle: string;
   id: string;

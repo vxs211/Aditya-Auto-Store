@@ -1,6 +1,5 @@
-// Inactive items are dark outlines on the white pill; the active one sits on the orange capsule that slides to it.
 export const BAR_ITEM_CLASS =
-  "relative z-10 flex min-w-16 cursor-pointer flex-col items-center gap-1 px-3 pt-2 pb-1.5 text-[11px] font-medium leading-none text-foreground/60 transition-colors duration-300 hover:text-foreground [&_svg]:size-5 data-[active=true]:font-semibold data-[active=true]:text-primary-foreground";
+  "bar-round relative z-10 flex min-w-16 cursor-pointer flex-col items-center gap-1 px-3 pt-2 pb-1.5 text-[11px] font-medium leading-none text-foreground/60 hover:text-foreground [&_svg]:size-5 data-[active=true]:bg-primary data-[active=true]:font-semibold data-[active=true]:text-primary-foreground";
 
 // The search button stands apart from the pill, as a white circle.
 export const BAR_SEARCH_CLASS =

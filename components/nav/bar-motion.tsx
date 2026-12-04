@@ -1,25 +1,15 @@
 "use client";
 
 import gsap from "gsap";
-import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 
 import { useCartDrawer } from "@/components/cart/context";
 import { XIcon } from "@/components/ui/icon";
 
-// The highlight is tied to the page load: a tap starts a slow glide toward the item (HOLD), and when the new
-// route commits it finishes quickly (FINISH). A fast load snaps over almost at once; a slow load is tracked.
-const HOLD = { duration: 4, ease: "power2.out" };
-const FINISH = { duration: 0.3, ease: "power3.out" };
-const SLIDE = { duration: 0.45, ease: "power3.out" };
 const ENTRANCE = { duration: 1.2, ease: "power3.out" };
 
 export function BarMotion({ children, className }: { children: ReactNode; className: string }) {
   const nav = useRef<HTMLElement>(null);
-  const highlight = useRef<HTMLSpanElement>(null);
-  const placed = useRef(false);
-  const pending = useRef(false);
-  const pathname = usePathname();
   const { isOverlayOpen, menuOpen, setMenuOpen, setOverlayOpen } = useCartDrawer();
   // While the cart or menu card is open, the whole pill becomes one Close button.
   const closing = isOverlayOpen || menuOpen;
@@ -38,57 +28,6 @@ export function BarMotion({ children, className }: { children: ReactNode; classN
     };
   }, []);
 
-  // The highlight follows the active link, and re-fits if the bar is resized.
-  useEffect(() => {
-    const bar = nav.current;
-    const pill = highlight.current;
-    if (!bar || !pill) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function place(animate: boolean, timing: { duration: number; ease: string } = SLIDE) {
-      const active = bar?.querySelector<HTMLElement>('[data-active="true"]');
-      if (!bar || !pill) return;
-      if (!active) {
-        gsap.to(pill, { opacity: 0, duration: animate && !reduced ? 0.5 : 0 });
-        return;
-      }
-      const from = bar.getBoundingClientRect();
-      const to = active.getBoundingClientRect();
-      gsap.to(pill, {
-        height: to.height,
-        opacity: 1,
-        overwrite: "auto",
-        width: to.width,
-        x: to.left - from.left,
-        y: to.top - from.top,
-        ...(animate && !reduced ? timing : { duration: 0 }),
-      });
-    }
-
-    // A tap that started a hold finishes now that the route has committed.
-    place(placed.current, pending.current ? FINISH : SLIDE);
-    pending.current = false;
-    placed.current = true;
-    // Start gliding on the tap itself, not when the new route commits, so the highlight never trails the page.
-    function onClick(event: MouseEvent) {
-      const link = (event.target as Element).closest<HTMLElement>("a[data-active]");
-      if (!link || link.dataset.active === "true") return;
-      bar?.querySelectorAll("a[data-active]").forEach((item) => {
-        item.setAttribute("data-active", String(item === link));
-      });
-      pending.current = true;
-      place(true, HOLD);
-    }
-    bar.addEventListener("click", onClick, true);
-    const observer = new ResizeObserver(() => place(false));
-    observer.observe(bar);
-    return () => {
-      bar.removeEventListener("click", onClick, true);
-      observer.disconnect();
-    };
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pathname is the trigger: re-fit the highlight on every route change.
-  }, [pathname]);
-
   return (
     <nav aria-label="Primary" className={className} data-closing={closing} ref={nav}>
       <button
@@ -105,12 +44,6 @@ export function BarMotion({ children, className }: { children: ReactNode; classN
         <XIcon className="size-5" />
         Close
       </button>
-      {/* The capsule behind the active item. */}
-      <span
-        aria-hidden
-        className="bar-round pointer-events-none absolute top-0 left-0 bg-primary opacity-0"
-        ref={highlight}
-      />
       {children}
     </nav>
   );

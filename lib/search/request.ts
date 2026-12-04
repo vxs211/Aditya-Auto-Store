@@ -2,6 +2,7 @@ import { createPredictiveSearchServerHandlers, gql } from "@shopify/hydrogen";
 
 const PRODUCT_FRAGMENT = gql(/* GraphQL */ `
   fragment PredictiveSearchProductFragment on Product {
+    availableForSale
     featuredImage {
       altText
       height
@@ -31,4 +32,5 @@ export const predictiveSearchHandlers = createPredictiveSearchServerHandlers({
   },
   limit: 3,
   types: ["PRODUCT", "QUERY"],
+  unavailableProducts: "SHOW",
 });

@@ -6,6 +6,7 @@ import { shopConfig } from "./lib/config";
 import { withShopConfig } from "./lib/config/server";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,
   experimental: {
     agentUpgrade: "security",
