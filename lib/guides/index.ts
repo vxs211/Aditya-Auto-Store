@@ -33,27 +33,26 @@ const ORIGINAL_GUIDES: GuideDraft[] = [
       {
         heading: "Start with the exact model name and year",
         paragraphs: [
-          "Accessories are shaped to the body of one scooter, and the body changes between generations. An Activa 3G, 4G or 5G is not an Activa 6G, and an Activa 125 Next Gen 2025 is different again. The model name on your registration papers or the badge on the scooter, plus the year it was bought, is the safest starting point.",
+          "Start with your scooter's model, generation and year. An Activa 6G and an Activa 125 Next Gen 2025 are different versions. Check your registration papers or scooter badge, and confirm the year and variant if you are unsure.",
           "If your scooter is sold in more than one version, such as an old model and a new model of the same name, note which one you have before you order.",
         ],
       },
       {
         heading: "Browse by model, not by part",
         paragraphs: [
-          "Searching for a part name alone, like leg guard or bumper, gives results for many different scooters. It is faster to pick your brand and then your model, so that everything you see was made for it. On this store, open Shop by model, choose your brand, then your scooter.",
-          "We cover 44 scooter models across nine brands, including Honda, TVS, Suzuki, Hero, Yamaha, Bajaj Chetak and electric scooters from Ampere, Ola Electric and Hero Electric.",
+          "Searching for a part name alone can show results for different scooters. Open [Shop by model](/collections), choose your brand and scooter, and check the individual product details before ordering.",
         ],
       },
       {
         heading: "Check the product title",
         paragraphs: [
-          "Each product title names the model it fits. Before adding to the cart, read it against your scooter, including the generation or year if it is shown.",
+          "Compare the product title and description with your scooter, including the generation and year if listed. Some parts are listed for more than one model; a missing year does not confirm fitment for every year.",
         ],
       },
       {
         heading: "When two versions look alike",
         paragraphs: [
-          "Message us your scooter's name and year, with a photo if you can. We make these parts ourselves in Ahmedabad and can tell you which one fits.",
+          "[Contact us](/contact) with your scooter's model, generation and year, the product you are considering, and a photo if possible. Ask about fitment and the mounting method before ordering.",
         ],
       },
     ],

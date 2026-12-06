@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     answer:
-      "Every part is made for one scooter model and listed under that model. Open Shop by model, pick your brand and then your scooter, and you will only see parts made for it. If your model or year is not listed, or two versions look alike, message us your scooter and its year and we will tell you what fits.",
+      "Check the product details against your scooter's model, generation and year. Browse Shop by model to find the listed parts. If the year or version is unclear, message us before ordering with your scooter details and a photo.",
     question: "Will it fit my scooter?",
   },
   {
@@ -51,7 +51,7 @@ const FAQS = [
   },
   {
     answer:
-      "Our accessories are made from Jindal 202 stainless steel, chosen for strength and high resistance to heat and chemicals.",
+      "Our guards use Jindal 202 SD stainless steel. Materials differ across accessories such as mats and seat covers; check the product details or contact us if the material is not listed.",
     question: "What are the parts made of?",
   },
   {
@@ -61,7 +61,7 @@ const FAQS = [
   },
   {
     answer:
-      "No. Parts are made to the shape of one model, so they go on without cutting or drilling.",
+      "Fitting can differ by part and scooter version. Check the product details and ask us about your model and year before installation if the mounting method is unclear. Do not force a part that does not line up.",
     question: "Do I need to cut or drill anything to fit them?",
   },
   {

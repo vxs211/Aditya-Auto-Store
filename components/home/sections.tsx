@@ -101,7 +101,16 @@ export function ShopByBrand() {
     <Container className="grid scroll-mt-20 gap-10 py-24" id="shop-by-brand">
       <div className="grid justify-items-center gap-3 text-center">
         <SectionHeading align="center" title="Scooter and EV accessories" />
-        <p className="text-muted-foreground">Shop by brand</p>
+        <p className="text-muted-foreground">
+          Shop by brand, or read our{" "}
+          <Link
+            className="underline underline-offset-4"
+            href="/guides/find-accessories-for-your-scooter"
+          >
+            scooter fitment guide
+          </Link>
+          .
+        </p>
       </div>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {BRANDS.map(({ handle, logo, name }) => (
@@ -195,7 +204,7 @@ export function VehicleLineup() {
           },
           name: vehicle.name,
           parts: "Footrest · Crash guard · Bumper · Fitting kit",
-          tagline: `Pressed for the ${vehicle.name} frame, nothing to drill.`,
+          tagline: `Explore accessories listed for the ${vehicle.name.trim()}.`,
         }))}
       />
     </section>
@@ -287,8 +296,8 @@ export function PartsTour() {
           />
           <div className="grid items-start gap-3 sm:grid-cols-2 md:gap-6 xl:grid-cols-[2fr_1fr_1fr] xl:gap-8">
             <p className="max-w-lg text-black sm:col-span-2 xl:col-span-1">
-              Every part is cut, bent and polished in our Ahmedabad unit for one model only, so it
-              bolts onto the holes your scooter already has.
+              We make scooter accessories in Ahmedabad. Check each product&apos;s details and ask us
+              if you need help confirming fitment or installation.
             </p>
             <div className="flex items-center gap-3">
               <span

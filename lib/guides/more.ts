@@ -35,13 +35,13 @@ export const MORE_GUIDES: GuideDraft[] = [
         heading: "Check you have the right guard",
         paragraphs: [
           "Our guards are made for one scooter model, so start by matching the part to your scooter. Read the product title against your scooter's name and year. On an Activa 6G, for example, use the [Activa 6G parts](/collections/activa-6g), not the ones for the Activa 3G, 4G or 5G.",
-          "A part made for your model goes on without cutting or drilling. If it only fits when forced, stop: it is probably the wrong one.",
+          "Check the product's mounting instructions before starting. If the mounting method is unclear or the part does not line up, stop and contact us with your scooter model and year.",
         ],
       },
       {
         heading: "Gather the right tools",
         paragraphs: [
-          "You usually need a spanner or socket set and a screwdriver. A soft cloth protects the paint, and a torch helps you see the mounting points. Parts listed with fitting come with their bolts and brackets: keep them in one tray so none are lost.",
+          "Tools and hardware depend on the part. Check the product details and instructions for what is included; contact us if they are unclear. A soft cloth can help protect the paint while you check the mounting points.",
         ],
       },
       {

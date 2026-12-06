@@ -17,6 +17,10 @@ ${escapeMarkdown(description)}
 - [All products](${url}/collections/all): Browse the complete catalog.
 - [Search](${url}/search): Search products by keyword.
 - [Collections](${url}/collections): Browse products by collection.
+- [Scooter accessory guides](${url}/guides): Advice on choosing and fitting accessories.
+- [Frequently asked questions](${url}/faq): Fitment, orders, and support.
+- [Return and refund policy](${url}/return-policy): Returns, replacements, and refunds.
+- [Contact](${url}/contact): Contact the store for product and order questions.
 
 ## Agent resources
 

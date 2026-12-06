@@ -108,6 +108,19 @@ export function FitmentLayout({ children, collection, fitment, productCount }: F
             </CollectionBrowseFrame>
           )}
           {body && <ContentCard body={body} title={heading} />}
+          {isModelPage && (
+            <p className="mx-auto max-w-3xl text-center text-body text-muted-foreground">
+              Check the product details against your scooter&apos;s model, generation and year. If
+              the year or version is unclear, contact us before ordering. Read our{" "}
+              <Link
+                className="underline underline-offset-4"
+                href="/guides/find-accessories-for-your-scooter"
+              >
+                scooter fitment guide
+              </Link>
+              .
+            </p>
+          )}
           <ContactBand />
         </Container>
       </section>

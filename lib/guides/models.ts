@@ -39,14 +39,14 @@ export const MODEL_GUIDES: GuideDraft[] = [
   },
   {
     description:
-      "Accessories for the Honda Activa 6G: the front bumper, side crash guard kit, rear guard, floor mat and full kit, with prices.",
+      "Browse Honda Activa 6G accessories, compare the kit with individual parts, and check fitment before ordering.",
     headline: "Activa 6G accessories",
     photo: "Activa 6G",
     sections: [
       {
         heading: "What is made for the Activa 6G",
         paragraphs: [
-          "Everything is listed on the [Activa 6G page](/collections/activa-6g): a [front mud guard bumper](/products/activa-6g-front-mud-guard-bumper) at ₹814, a [side crash guard right and left kit](/products/activa-6g-side-crash-guard-right-and-left-kit) at ₹1,035, a [rear guard with fitting](/products/activa-6g-all-round-guard-with-fitting) at ₹1,678 and a [floor mat](/products/activa-6g-floor-mat) at ₹461.",
+          "Browse the [Activa 6G collection](/collections/activa-6g) for the current range, prices and availability. Open each product for its details and options.",
         ],
       },
       {
@@ -58,7 +58,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "Fitting",
         paragraphs: [
-          "The parts are made to fit the 6G without cutting or drilling. Our [step-by-step fitting guide](/guides/how-to-install-a-scooter-guard-at-home) shows how to fit them at home.",
+          "Check the product details and contact us with your scooter's model and year if the mounting method is unclear. Our [fitting guide](/guides/how-to-install-a-scooter-guard-at-home) covers general checks; ask a mechanic if you are unsure.",
         ],
       },
     ],

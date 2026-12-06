@@ -52,6 +52,10 @@ ${[
 ## Browse
 
 - [All products](${url}/collections/all): The full product catalog.
+- [Scooter accessory guides](${url}/guides): Advice on choosing and fitting accessories.
+- [Frequently asked questions](${url}/faq): Fitment, orders, and support.
+- [Return and refund policy](${url}/return-policy): Returns, replacements, and refunds.
+- [Contact](${url}/contact): Contact the store for product and order questions.
 ${collectionLinks.length > 0 ? `\n## Collections\n\n${collectionLinks.join("\n")}\n` : ""}
 ## Discovery
 
