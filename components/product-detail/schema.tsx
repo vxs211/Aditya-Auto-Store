@@ -6,6 +6,7 @@ import { buildProductUrl } from "@/lib/product";
 import { getProductSchemaFacts } from "@/lib/product/server";
 import type { ProductSchemaFacts } from "@/lib/product/types";
 import { jsonLd } from "@/lib/seo/json-ld";
+import { oldModelReturnPolicySchema, returnPolicySchema } from "@/lib/seo/return-policy";
 
 interface ProductSchemaData {
   availableForSale: boolean;
@@ -22,25 +23,6 @@ interface ProductSchemaData {
   title: string;
   vendor?: string;
 }
-
-const returnPolicyLink = `${shopConfig.site.url}/return-policy`;
-
-// Mirrors /return-policy: returns accepted within 3 days of delivery.
-const returnPolicy = {
-  "@type": "MerchantReturnPolicy",
-  applicableCountry: "IN",
-  merchantReturnDays: 3,
-  merchantReturnLink: returnPolicyLink,
-  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-};
-
-// Mirrors /return-policy: old model accessories cannot be returned; defects and transit damage are replaced.
-const oldModelReturnPolicy = {
-  "@type": "MerchantReturnPolicy",
-  applicableCountry: "IN",
-  merchantReturnLink: returnPolicyLink,
-  returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
-};
 
 // Option names Google accepts as ProductGroup variesBy values.
 const VARIES_BY: Record<string, string> = {
@@ -68,7 +50,9 @@ interface ProductSchemaProps {
 export async function ProductSchema({ product }: ProductSchemaProps) {
   const facts = await getProductSchemaFacts({ handle: product.handle });
   const url = `${shopConfig.site.url}/products/${product.handle}`;
-  const hasMerchantReturnPolicy = isOldModel(facts) ? oldModelReturnPolicy : returnPolicy;
+  const hasMerchantReturnPolicy = isOldModel(facts)
+    ? oldModelReturnPolicySchema
+    : returnPolicySchema;
   const image = product.images.length > 0 ? product.images.map((img) => img.url) : undefined;
   const brand = product.vendor ? { "@type": "Brand", name: product.vendor } : undefined;
   const variants = facts?.variants ?? [];

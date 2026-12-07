@@ -70,6 +70,7 @@ export const MORE_GUIDES: GuideDraft[] = [
     slug: "how-to-install-a-scooter-guard-at-home",
     summary: "The tools, five simple steps and the checks to make before you ride.",
     title: "How to install a scooter guard at home: a step-by-step guide for beginners",
+    seoTitle: "How to install a scooter guard at home, step by step",
   },
   {
     description:
@@ -297,6 +298,7 @@ export const MORE_GUIDES: GuideDraft[] = [
     slug: "best-scooter-accessory-combos",
     summary: "Which parts work together, from a front pair to a full kit.",
     title: "The best scooter accessory combos for protection and daily use",
+    seoTitle: "Best scooter accessory combos for protection and daily use",
   },
   {
     description:
@@ -397,6 +399,7 @@ export const MORE_GUIDES: GuideDraft[] = [
     slug: "myths-about-scooter-accessories",
     summary: "Four common beliefs about accessories, and what is true.",
     title: "Myth vs reality: what people get wrong about scooter accessories",
+    seoTitle: "Scooter accessory myths vs reality",
   },
   {
     description:

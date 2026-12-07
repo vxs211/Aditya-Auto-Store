@@ -19,6 +19,8 @@ export interface Guide {
   // Day the post went up, as YYYY-MM-DD. Set by the schedule below, not written by hand.
   published: string;
   sections: GuideSection[];
+  // Search-result title when `title` runs past 60 characters; the page heading keeps `title`.
+  seoTitle?: string;
   slug: string;
   summary: string;
   title: string;

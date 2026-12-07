@@ -1,3 +1,4 @@
+import { GUIDES } from "@/lib/guides";
 import { getCollections } from "@/lib/collections/server";
 import { shopConfig } from "@/lib/config";
 import { summarizeText } from "@/lib/content";
@@ -18,6 +19,10 @@ export async function GET(): Promise<Response> {
   });
   const policyLinks = policies.map(
     (policy) => `- [${escapeMarkdown(policy.title)}](${url}/policies/${policy.handle})`,
+  );
+
+  const guideLinks = GUIDES.map(
+    (guide) => `- [${escapeMarkdown(guide.title)}](${url}/guides/${guide.slug}): ${escapeMarkdown(guide.description)}`,
   );
 
   return new Response(
@@ -61,7 +66,7 @@ ${[
 - [Return and refund policy](${url}/return-policy): Returns, replacements, and refunds.
 - [Contact](${url}/contact): Contact the store for product and order questions.
 ${collectionLinks.length > 0 ? `\n## Collections\n\n${collectionLinks.join("\n")}\n` : ""}
-## Discovery
+${guideLinks.length > 0 ? `## Guides\n\n${guideLinks.join("\n")}\n\n` : ""}## Discovery
 
 - [Sitemap](${url}/sitemap.xml): Complete index of product and collection URLs.
 - [Robots](${url}/robots.txt): Crawl policy.

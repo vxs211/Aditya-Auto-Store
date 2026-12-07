@@ -35,6 +35,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
     slug: "honda-activa-accessories-guide",
     summary: "Parts and prices for the Activa 3G, 4G, 5G, 6G and 125 Next Gen 2025.",
     title: "Honda Activa accessories: a guide to every version and what it costs",
+    seoTitle: "Honda Activa accessories by version, with prices",
   },
   {
     description:
@@ -93,6 +94,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
     slug: "hero-pleasure-accessories-guide",
     summary: "Parts and prices for the Hero Pleasure and Pleasure Plus.",
     title: "Hero Pleasure accessories guide: protection for the Pleasure and Pleasure Plus",
+    seoTitle: "Hero Pleasure and Pleasure Plus accessories guide",
   },
   {
     description:
@@ -122,6 +124,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
     slug: "tvs-jupiter-accessories-guide",
     summary: "Parts and prices for the Jupiter BS6 and the Jupiter 113 Next Gen.",
     title: "TVS Jupiter accessories: what fits the BS6 and the 113 Next Gen",
+    seoTitle: "TVS Jupiter accessories for the BS6 and 113 Next Gen",
   },
   {
     description:
@@ -203,5 +206,6 @@ export const MODEL_GUIDES: GuideDraft[] = [
     slug: "ola-s1-vida-vx2-accessories-guide",
     summary: "Parts and prices for the Ola S1 and the Vida VX2.",
     title: "Ola S1 and Vida VX2 accessories: guards and kits for electric scooters",
+    seoTitle: "Ola S1 and Vida VX2 accessories: guards and kits",
   },
 ];

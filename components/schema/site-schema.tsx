@@ -1,5 +1,6 @@
 import { shopConfig } from "@/lib/config";
 import { jsonLd } from "@/lib/seo/json-ld";
+import { returnPolicySchema } from "@/lib/seo/return-policy";
 
 function buildSiteSchema() {
   // Skip placeholder search-result links; they are not profile pages.
@@ -15,9 +16,19 @@ function buildSiteSchema() {
       foundingDate: "2006",
       url: shopConfig.site.url,
       logo: `${shopConfig.site.url}/icons/icon-512.png`,
+      // Store-wide default; product offers carry their own policy, including the old model exception.
+      hasMerchantReturnPolicy: returnPolicySchema,
       ...(sameAs.length > 0 && { sameAs }),
       ...(phone && { telephone: phone }),
-      ...(address && { address: { "@type": "PostalAddress", streetAddress: address, addressLocality: "Ahmedabad", addressRegion: "Gujarat", addressCountry: shopConfig.localization.country } }),
+      ...(address && {
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: address,
+          addressLocality: "Ahmedabad",
+          addressRegion: "Gujarat",
+          addressCountry: shopConfig.localization.country,
+        },
+      }),
     },
     {
       "@context": "https://schema.org",

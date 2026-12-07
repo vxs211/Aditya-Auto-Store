@@ -29,6 +29,7 @@ export async function generateMetadata({
   const guide = getGuide((await params).slug);
   if (!guide) notFound();
   const pathname = `/guides/${guide.slug}`;
+  const seoTitle = guide.seoTitle ?? guide.title;
   return {
     alternates: buildAlternates({ pathname }),
     description: guide.description,
@@ -38,7 +39,8 @@ export async function generateMetadata({
       type: "article",
       url: pathname,
     }),
-    title: guide.title,
+    // Long titles drop the brand suffix so search results show the topic; the Organization schema names the store.
+    title: `${seoTitle} | ${shopConfig.site.name}`.length <= 60 ? seoTitle : { absolute: seoTitle },
   };
 }
 
@@ -86,8 +88,11 @@ async function GuideContent({ params }: { params: Promise<{ slug: string }> }) {
     "@context": "https://schema.org",
     "@type": "Article",
     author: organization,
+    datePublished: guide.published,
+    dateModified: guide.published,
     description: guide.description,
     headline: guide.title,
+    image: photos.get(guide.slug)?.url,
     mainEntityOfPage: url,
     publisher: organization,
   };
@@ -100,11 +105,25 @@ async function GuideContent({ params }: { params: Promise<{ slug: string }> }) {
       name: question,
     })),
   };
+  const stepSection = guide.sections.find((section) => section.steps?.length);
+  const howToSchema = stepSection && {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: guide.title,
+    description: guide.description,
+    step: stepSection.steps!.map((text, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      // Step text may hold [label](/path) links; schema wants plain text.
+      text: text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
+    })),
+  };
   const recent = GUIDES.filter(({ slug }) => slug !== guide.slug).slice(0, 4);
 
   return (
     <Page className="pt-0 md:pt-0">
       <script type="application/ld+json">{jsonLd(articleSchema)}</script>
+      {howToSchema && <script type="application/ld+json">{jsonLd(howToSchema)}</script>}
       {faqSchema && <script type="application/ld+json">{jsonLd(faqSchema)}</script>}
       <BreadcrumbSchema
         items={[
