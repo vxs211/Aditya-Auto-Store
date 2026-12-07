@@ -64,6 +64,9 @@ async function isMissingRoute(kind: string, encodedHandle: string, origin: strin
 
 export async function proxy(request: NextRequest): Promise<Response> {
   const pathname = request.nextUrl.pathname;
+  if (pathname === "/__shopify" || pathname === "/__shopify/") {
+    return new Response(null, { headers: { "X-Robots-Tag": "noindex" }, status: 404 });
+  }
   const requestContext = createCustomerRequestContext(request);
   const isAuthPath = shopConfig.auth.isEnabled && AUTH_PATHS.has(pathname);
   const customerSession =

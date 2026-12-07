@@ -233,7 +233,10 @@ function browseMetadata(handle: string, title: string, description: string): Met
 export async function getCollectionMetadata(handle: string): Promise<Metadata> {
   const collection = await getCollection({ handle });
   if (!collection) return browseMetadata(handle, "Collection", "Browse collection products.");
-  return browseMetadata(collection.handle, collection.seo.title, describeCollection(collection));
+  return {
+    ...browseMetadata(collection.handle, collection.seo.title, describeCollection(collection)),
+    ...(collection.handle === "frontpage" && { robots: { index: false, follow: true } }),
+  };
 }
 
 export async function getAllProductsMetadata(): Promise<Metadata> {

@@ -61,6 +61,7 @@ async function renderShard(
     .filter((item) => {
       const pathname = item.pathname ?? `/${segment}/${item.handle}`;
       return (
+        pathname !== "/collections/frontpage" &&
         pathname !== "/pages/contact" &&
         pathname !== "/blogs/news" &&
         !pathname.startsWith("/blogs/news/")
