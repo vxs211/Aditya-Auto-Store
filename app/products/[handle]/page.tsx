@@ -17,18 +17,34 @@ import { shopConfig } from "@/lib/config";
 import { defaultSelectedOptions, parseSelectedOptions, toSelectedOptionList } from "@/lib/product";
 import { getProduct, getSearchIndexProducts } from "@/lib/product/server";
 import { type SelectedOptions } from "@/lib/product/types";
-import type { ProductVariant } from "@/lib/product/types";
+import type { ProductDetails, ProductVariant } from "@/lib/product/types";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
 import { fetchProductVariant } from "@/lib/shopify/operations/products/server";
 import { PLACEHOLDER_HANDLE } from "@/lib/static-params";
+
+// Many Shopify descriptions are one line ("OE Ladies Step."); short ones gain store facts, whole sentences only.
+function describeProduct(product: ProductDetails): string {
+  const sentences = [
+    // Shopify text often runs sentences together ("Accessories.Image is…").
+    product.seo.description?.trim().replace(/\.(?=[A-Z])/g, ". ") ||
+      `Shop ${product.title} at ${shopConfig.site.name}.`,
+  ];
+  if (sentences[0].length >= 110) return sentences[0];
+  if (product.tags?.includes("manufactured") && !/manufactured by/i.test(sentences[0])) {
+    sentences.push(`Made by ${shopConfig.site.name} in its own factory since 2006.`);
+  }
+  sentences.push("Check fitment for your scooter model, price and stock.");
+  return sentences.reduce((text, sentence) =>
+    text.length + 1 + sentence.length <= 160 ? `${text} ${sentence}` : text,
+  );
+}
 
 async function buildProductMetadata(handle: string, canonicalPath: string): Promise<Metadata> {
   const product = await getProduct({
     handle,
   });
   if (!product) notFound();
-  const description =
-    product.seo.description?.trim() || `Shop ${product.title} at ${shopConfig.site.name}.`;
+  const description = describeProduct(product);
   const images = product.featuredImage
     ? [
         {

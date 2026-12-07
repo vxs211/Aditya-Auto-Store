@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 
-import { describeCollection, PRODUCTS_PER_PAGE, resolveBrowseParams } from "@/lib/collections";
+import {
+  collectionSearchTitle,
+  describeCollection,
+  PRODUCTS_PER_PAGE,
+  resolveBrowseParams,
+} from "@/lib/collections";
 import type {
   BrowseResults,
   BrowseState,
@@ -13,7 +18,7 @@ import type {
 import { shopConfig } from "@/lib/config";
 import type { CommerceLocale } from "@/lib/config/types";
 import { tagProducts } from "@/lib/product/server";
-import { buildAlternates, buildOpenGraph } from "@/lib/seo";
+import { buildAlternates, buildOpenGraph, searchTitle } from "@/lib/seo";
 import { getNumericShopifyId } from "@/lib/shopify/id/server";
 import {
   fetchCollection,
@@ -233,8 +238,10 @@ function browseMetadata(handle: string, title: string, description: string): Met
 export async function getCollectionMetadata(handle: string): Promise<Metadata> {
   const collection = await getCollection({ handle });
   if (!collection) return browseMetadata(handle, "Collection", "Browse collection products.");
+  const searchName = collectionSearchTitle(collection);
   return {
-    ...browseMetadata(collection.handle, collection.seo.title, describeCollection(collection)),
+    ...browseMetadata(collection.handle, searchName, describeCollection(collection)),
+    title: searchTitle(searchName),
     ...(collection.handle === "frontpage" && { robots: { index: false, follow: true } }),
   };
 }

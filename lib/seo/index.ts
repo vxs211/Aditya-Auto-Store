@@ -43,6 +43,11 @@ function buildCanonicalPath(pathname: string, searchParams?: SearchParamsInput):
   return query ? `${normalizedPath}?${query}` : normalizedPath;
 }
 
+// Keeps "<title> | <store>" within the ~60 characters search results show; longer titles drop the store suffix.
+export function searchTitle(title: string): Metadata["title"] {
+  return `${title} | ${shopConfig.site.name}`.length <= 60 ? title : { absolute: title };
+}
+
 export function buildAlternates({
   pathname,
   searchParams,

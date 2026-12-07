@@ -14,7 +14,7 @@ import { getFitmentBrands } from "@/lib/collections/server";
 import { shopConfig } from "@/lib/config";
 import { GUIDES, getGuide } from "@/lib/guides";
 import { pickGuidePhotos } from "@/lib/guides/photos";
-import { buildAlternates, buildOpenGraph } from "@/lib/seo";
+import { buildAlternates, buildOpenGraph, searchTitle } from "@/lib/seo";
 import { jsonLd } from "@/lib/seo/json-ld";
 
 export function generateStaticParams() {
@@ -39,8 +39,7 @@ export async function generateMetadata({
       type: "article",
       url: pathname,
     }),
-    // Long titles drop the brand suffix so search results show the topic; the Organization schema names the store.
-    title: `${seoTitle} | ${shopConfig.site.name}`.length <= 60 ? seoTitle : { absolute: seoTitle },
+    title: searchTitle(seoTitle),
   };
 }
 

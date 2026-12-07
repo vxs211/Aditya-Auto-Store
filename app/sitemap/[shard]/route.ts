@@ -40,13 +40,16 @@ async function renderStatic(): Promise<Response> {
     "/return-policy",
     "/terms",
     "/guides",
-    ...GUIDES.map(({ slug }) => `/guides/${slug}`),
     "/track-order",
     ...policies.map(({ handle }) => `/policies/${handle}`),
-  ]
-    .map((pathname) => `  <url><loc>${escapeXml(toAbsoluteUrl(pathname))}</loc></url>`)
-    .join("\n");
-  return xmlResponse(urlsetWrap(entries));
+  ].map((pathname) => `  <url><loc>${escapeXml(toAbsoluteUrl(pathname))}</loc></url>`);
+  // Guides carry their publish date; other static pages have no tracked edit date, so they omit lastmod.
+  const guides = GUIDES.map(
+    ({ published, slug }) =>
+      `  <url><loc>${escapeXml(toAbsoluteUrl(`/guides/${slug}`))}</loc><lastmod>${published}</lastmod></url>`,
+  );
+  const body = [...entries, ...guides].join("\n");
+  return xmlResponse(urlsetWrap(body));
 }
 
 async function renderShard(

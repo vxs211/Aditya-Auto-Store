@@ -114,6 +114,27 @@ export const HIDDEN_MODEL_HANDLES = new Set([
 // Old model collections; /return-policy says their accessories cannot be returned, only replaced if defective or damaged in transit.
 export const OLD_MODEL_COLLECTION_HANDLES = new Set(["access-125-old-model-accessories"]);
 
+// Capitalised Shopify titles (HONDA SHINE SP) read as Honda Shine SP; model codes and short acronyms stay as typed.
+function softenCapitals(name: string): string {
+  if (name !== name.toUpperCase()) return name;
+  return name
+    .split(" ")
+    .map((word) =>
+      /\d/.test(word) || word.length <= 2 || word === "TVS"
+        ? word
+        : `${word.charAt(0)}${word.slice(1).toLowerCase()}`,
+    )
+    .join(" ");
+}
+
+// Shopify collection titles are bare model names ("TVS", "Activa 6G"); a search title says what the page sells.
+// An SEO title set in Shopify wins.
+export function collectionSearchTitle(collection: Collection): string {
+  if (collection.seo.title !== collection.title) return collection.seo.title;
+  const name = softenCapitals(modelDisplayName(collection.title, collection.handle));
+  return /leg guard|best sellers|home page/i.test(name) ? name : `${name} Accessories`;
+}
+
 export function modelDisplayName(title: string, handle: string): string {
   if (handle === "bajaj-chetak-c2501-accessories") return "Bajaj Chetak C25 Series";
   if (handle === "bajaj-chetak-ev-accessories") return "Bajaj Chetak C35 Series";
