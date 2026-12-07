@@ -235,13 +235,18 @@ function browseMetadata(handle: string, title: string, description: string): Met
   };
 }
 
+const COLLECTION_SEARCH_TITLES: Readonly<Partial<Record<string, string>>> = {
+  "chetak-black-accessories": "Black Accessories for Chetak 2901, 2902, 2903, 3501, 3001",
+  "tvs-accessories": "TVS Scooter Accessories for Jupiter & iQube",
+};
+
 export async function getCollectionMetadata(handle: string): Promise<Metadata> {
   const collection = await getCollection({ handle });
   if (!collection) return browseMetadata(handle, "Collection", "Browse collection products.");
   const searchName = collectionSearchTitle(collection);
   return {
     ...browseMetadata(collection.handle, searchName, describeCollection(collection)),
-    title: searchTitle(searchName),
+    title: searchTitle(COLLECTION_SEARCH_TITLES[collection.handle] ?? searchName),
     ...(collection.handle === "frontpage" && { robots: { index: false, follow: true } }),
   };
 }
@@ -249,7 +254,7 @@ export async function getCollectionMetadata(handle: string): Promise<Metadata> {
 export async function getAllProductsMetadata(): Promise<Metadata> {
   return browseMetadata(
     ALL_PRODUCTS_HANDLE,
-    "Products",
+    "All Products",
     describeCollection(await getAllProductsCollection()),
   );
 }

@@ -13,6 +13,7 @@ import { Container } from "@/components/ui/container";
 import { Page } from "@/components/ui/page";
 import { Sections } from "@/components/ui/sections";
 import { Skeleton } from "@/components/ui/skeleton";
+import { COLLECTION_BUYING_COPY } from "@/lib/collections";
 import type { Collection, SortValue } from "@/lib/collections/types";
 
 interface CollectionLayoutProps {
@@ -121,7 +122,11 @@ function CollectionHeader({
     <>
       <BreadcrumbSchema items={breadcrumbItems} />
       <CollectionSchema collection={{ handle, title, description, updatedAt }} />
-      <CollectionShopHeader count={productCount} title={title} />
+      <CollectionShopHeader
+        count={productCount}
+        subtitle={COLLECTION_BUYING_COPY[handle]}
+        title={title}
+      />
     </>
   );
 }

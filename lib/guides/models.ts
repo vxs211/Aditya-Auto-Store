@@ -10,7 +10,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "Pick the right Activa first",
         paragraphs: [
-          "The Activa body changed between versions, so a part made for one will not fit another. We make parts for the Activa 3G, 4G and 5G together, for the Activa 6G, and for the Activa 125 Next Gen 2025. Check which one you ride before you choose.",
+          "Start with the full model name on your paperwork. Activa 6G and Activa 125 Next Gen 2025 are different listings. Some accessories list multiple generations. If yours is not explicitly named, compare the mounting area with the product photos and ask us to confirm fitment before ordering.",
         ],
       },
       {
@@ -53,6 +53,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
         heading: "Parts or the kit",
         paragraphs: [
           "Compare the current prices of the individual parts with the [Activa 6G Accessories Kit](/products/activa-6g-accessories-kit). Open the kit's page to see what it includes.",
+          "If you only need a passenger footrest or a floor mat, start with the individual part. If you're buying several parts, compare the kit's contents with your list before adding anything separately. Check each listing for Activa 6G fitment, especially if the title also mentions another Activa model.",
         ],
       },
       {
@@ -63,7 +64,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
       },
     ],
     slug: "activa-6g-accessories-guide",
-    summary: "Every part made for the Activa 6G, with prices.",
+    summary: "How to choose Activa 6G parts or a kit and check fitment before ordering.",
     title: "Activa 6G accessories: what is available and what it costs",
   },
   {
@@ -88,6 +89,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
         heading: "Choose the right version",
         paragraphs: [
           "The two are different bodies, so check which you ride. Browse [Pleasure](/collections/pleasure) or [Pleasure Plus](/collections/pleasure-plus-accessories) and match the name and year.",
+          "If you're replacing a guard, note whether it sits at the front or wraps around the rear. Send a photo showing the old part and where it attaches if the listing is unclear. When comparing a kit with separate parts, check the included pieces on the kit listing.",
         ],
       },
     ],
@@ -118,6 +120,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
         heading: "Check the version",
         paragraphs: [
           "The Jupiter 113 Next Gen has its own parts, so do not order the BS6 ones for it. Open the [Jupiter 113 Next Gen page](/collections/tvs-jupiter-113-next-gen-accessories) if that is yours.",
+          "If your paperwork says Jupiter 125, start with the [Jupiter 125 collection](/collections/tvs-jupiter-125-accessories). The Jupiter name alone does not establish fitment. For a replacement guard, check both the model and the mounting points before ordering.",
         ],
       },
     ],
@@ -141,12 +144,13 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "The full kit",
         paragraphs: [
-          "Explore [Avenis accessories kit](/products/avenis-accessories-kit). Check each page for current pricing and fitment.",
+          "If you only want to cover the floorboard, start with the floor mat. If you're shopping for guards, decide which area you want to cover: the front mudguard, the sides or the rear. Compare the parts you need with the [Avenis accessories kit](/products/avenis-accessories-kit) before buying extras.",
+          "Check that the listing names the Suzuki Avenis BS6. If it's unclear whether the mounting hardware you need is included, send us your model year and a photo of the area where the part will fit before you order.",
         ],
       },
     ],
     slug: "suzuki-avenis-accessories-guide",
-    summary: "Parts and prices for the Suzuki Avenis BS6.",
+    summary: "Compare guards, a floor mat and the accessories kit for the Suzuki Avenis BS6.",
     title: "Suzuki Avenis BS6 accessories: guards, mat and kit",
   },
   {
@@ -171,6 +175,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
         heading: "Which Chetak is yours?",
         paragraphs: [
           "The newer C2501 and the earlier models are different bodies. Check the model number against the product title before you order, or [message us](/contact) a photo.",
+          "Use the model number before choosing the finish. If you're ordering a rear guard, include a photo of the rear body panel and attachment area when you ask about fitment. If you also want the front or side parts, compare the kit contents with your list before ordering them separately.",
         ],
       },
     ],
@@ -199,7 +204,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "Steel or black",
         paragraphs: [
-          "Both scooters have steel and black versions of the parts. Pick the finish you want and check the model name before you order.",
+          "Check the listing for your exact scooter version and the finish currently offered. If you only need to replace one guard, compare the individual part with the kit contents. Ask whether fitting hardware is included if the product page doesn't say.",
         ],
       },
     ],

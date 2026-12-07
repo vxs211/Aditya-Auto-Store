@@ -358,6 +358,7 @@ export const MORE_GUIDES: GuideDraft[] = [
         paragraphs: [
           "Explore [footrests and leg guards](/collections/all), and check each product page for current prices and fitment.",
           "Check the model name and year before you order, as with all our parts.",
+          "If you are replacing a passenger footrest, check which side you need and whether the listing is for one piece or a pair. For a leg guard, match the bike model and compare the attachment points in the listing photos. Ask about any bolts or brackets the listing doesn't specify.",
         ],
       },
     ],
@@ -422,7 +423,7 @@ export const MORE_GUIDES: GuideDraft[] = [
       {
         heading: "Simple habits",
         paragraphs: [
-          "Rinse off mud, wipe the guards dry, and check that bolts are still firm after wet rides. Check product pages for current floor mat prices.",
+          "Rinse off mud and wipe the guards dry, paying attention to areas around brackets where water can collect. If the floor mat is removable, lift it and dry the floorboard underneath before refitting it. If a guard shifts or rattles, have the mounting checked before riding.",
         ],
       },
     ],
@@ -452,7 +453,7 @@ export const MORE_GUIDES: GuideDraft[] = [
       {
         heading: "Choose by model",
         paragraphs: [
-          "Every part we make is listed under its scooter, so choose your brand and model on [Shop by model](/collections) and you will see only what fits.",
+          "Start with your exact scooter on [Shop by model](/collections), then confirm fitment on the part listing. If your main problem is a muddy floorboard, start with a mat. If you're replacing a guard, identify which area it covers and compare its mounting points with the listing photos before buying.",
         ],
       },
     ],

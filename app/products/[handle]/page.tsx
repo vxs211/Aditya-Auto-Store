@@ -18,7 +18,7 @@ import { defaultSelectedOptions, parseSelectedOptions, toSelectedOptionList } fr
 import { getProduct, getSearchIndexProducts } from "@/lib/product/server";
 import { type SelectedOptions } from "@/lib/product/types";
 import type { ProductDetails, ProductVariant } from "@/lib/product/types";
-import { buildAlternates, buildOpenGraph } from "@/lib/seo";
+import { buildAlternates, buildOpenGraph, searchTitle } from "@/lib/seo";
 import { fetchProductVariant } from "@/lib/shopify/operations/products/server";
 import { PLACEHOLDER_HANDLE } from "@/lib/static-params";
 
@@ -56,7 +56,10 @@ async function buildProductMetadata(handle: string, canonicalPath: string): Prom
       ]
     : ["/og-default.png"];
   return {
-    title: product.seo.title,
+    title:
+      product.handle === "bumper-for-chetak-2501-chetak-3501-access-iqube"
+        ? searchTitle("Bumper for Chetak 2501/3501, Access & iQube")
+        : product.seo.title,
     description,
     alternates: buildAlternates({
       pathname: canonicalPath,

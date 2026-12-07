@@ -12,7 +12,12 @@ import { Page } from "@/components/ui/page";
 import { HelpBand, PRIMARY_PILL, WhatsAppIcon } from "@/components/ui/page-cards";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { brandLogoSrc } from "@/lib/brand-logos";
-import { brandDisplayName, HIDDEN_MODEL_HANDLES, modelDisplayName } from "@/lib/collections";
+import {
+  brandDisplayName,
+  COLLECTION_BUYING_COPY,
+  HIDDEN_MODEL_HANDLES,
+  modelDisplayName,
+} from "@/lib/collections";
 import type { Collection, CollectionFitment } from "@/lib/collections/types";
 import { shopConfig } from "@/lib/config";
 
@@ -57,9 +62,10 @@ export function FitmentLayout({ children, collection, fitment, productCount }: F
           </p>
           <SectionHeading as="h1" align="center" title={heading} />
           <p className="max-w-xl text-body text-pretty text-muted-foreground">
-            {isModelPage
-              ? `Accessories made to fit ${heading}.`
-              : `Pick your ${heading} scooter to see the parts made for it.`}
+            {COLLECTION_BUYING_COPY[handle] ??
+              (isModelPage
+                ? `Accessories made to fit ${heading}.`
+                : `Pick your ${heading} scooter to see the parts made for it.`)}
           </p>
           {isModelPage && typeof productCount === "number" && (
             <p className="rounded-full bg-white px-4 py-1.5 text-small text-muted-foreground shadow-card tabular-nums">

@@ -26,7 +26,7 @@ const DESCRIPTION =
   "Answers about fitment, stainless steel scooter accessories, bulk orders and support from Aditya Auto Accessories in Ahmedabad.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: "Scooter Accessories FAQ",
   description: DESCRIPTION,
   alternates: buildAlternates({ pathname: "/faq" }),
   openGraph: buildOpenGraph({
