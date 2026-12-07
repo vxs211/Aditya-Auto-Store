@@ -136,7 +136,9 @@ export default function FaqPage() {
     <Page className="pt-0 md:pt-0">
       <script type="application/ld+json">{jsonLd(FAQ_SCHEMA)}</script>
       <PageHero eyebrow="FAQ" title="Questions, answered">
-        Fitment, material, bulk orders and support. If yours is not here, message us.
+        Fitment, material, bulk orders and support. If yours is not here, message us. Most questions
+        are about whether a part fits a particular scooter, so have your model name and year ready
+        before you ask. We make our accessories in our own factory.
       </PageHero>
 
       <section className="bg-white pb-12 sm:pb-16 lg:pb-24" data-reveal>

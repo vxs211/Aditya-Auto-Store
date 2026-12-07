@@ -16,20 +16,56 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "Activa 3G, 4G and 5G",
         paragraphs: [
-          "Explore [front mud guard bumper](/products/activa-3g-4g-5g-front-mud-guard-bumper), [front crash guard kit](/products/activa-3g-4g-5g-front-crash-guard-right-and-left-kit), [rear guard with fitting](/products/activa-3g-4g-5g-all-round-guard-with-fitting), [floor mat](/products/activa-5g-floor-mat-with-lock-colored) and [accessories kit](/products/activa-3g-4g-5g-accessories-kit). Check each page for current pricing and fitment.",
+          "The listings for these generations are the [Activa 5G anti-skid matting](/products/activa-5g-anti-skid-matting), the [Activa 5G ladies step with side stand](/products/activa-5g-ladies-step-side-stand) and the [Activa seat cover](/products/activa-seat-cover). Check each listing for current pricing and fitment. For guards or a kit for the 3G, 4G or 5G, [contact us](/contact) with your model year before ordering.",
         ],
       },
       {
         heading: "Activa 6G",
         paragraphs: [
-          "Compare the [front mud guard bumper](/products/activa-6g-front-mud-guard-bumper), [side crash guard kit](/products/activa-6g-side-crash-guard-right-and-left-kit), [rear guard with fitting](/products/activa-6g-all-round-guard-with-fitting), [floor mat](/products/activa-6g-floor-mat) and [accessories kit](/products/activa-6g-accessories-kit). Check each product page for current prices.",
+          "Compare the [bumper for Activa 6G and Activa 125](/products/bumper-for-activa-6g-activa-125), the [crash guard](/products/activa-6g-crash-guard), the [footrest](/products/activa-6g-footrest), the [anti-skid matting](/products/activa-6g-anti-skid-matting), the [fitting kit](/products/activa-6g-fitting-kit) and the [accessories kit](/products/activa-6g-accessories-kit). Check each listing for current pricing and fitment.",
         ],
       },
       {
         heading: "Activa 125 Next Gen 2025",
         paragraphs: [
-          "Explore [front mud guard bumper](/products/activa-125-next-gen-2025-front-mud-guard-bumper), [side crash guard kit](/products/activa-125-next-gen-2025-side-crash-guard-right-and-left-kit), [rear guard with fitting](/products/activa-125-next-gen-2025-all-round-guard-with-fitting) and [accessories kit](/products/activa-125-next-gen-2025-accessories-kit). Check each page for current pricing and fitment.",
+          "Compare the [accessories kit](/products/activa-125-accessories-kit), the [crash guard](/products/activa-125-crash-guard), the [footrest](/products/activa-125-footrest), the [fitting kit](/products/activa-125-fitting-kit), the [anti-skid matting](/products/activa-125-anti-skid-matting) and the [bumper for Activa 6G and Activa 125](/products/bumper-for-activa-6g-activa-125). Check each listing for current pricing and fitment.",
         ],
+      },
+      {
+        heading: "How to confirm your exact Honda Activa model",
+        paragraphs: [
+          "Accessories are made for specific versions, and the Activa 3G, 4G, 5G, 6G and Activa 125 Next Gen 2025 are not all the same underneath. Read the full model name and year on your registration certificate, then match it to the name in the listing title. Do not rely on the scooter's look alone: a part for one version can sit differently on another.",
+          "If the listing names several versions, check the fitment notes on that page. If it names none, or yours is missing, ask us before ordering and send a photo of the area where the part will fit.",
+        ],
+      },
+      {
+        heading: "Buying a kit or single parts",
+        paragraphs: [
+          "For the Honda Activa, decide first what you want to protect or change. A kit groups several parts under one listing, so open it and compare what it includes with your list. A single guard, mat or footrest makes sense if you only need one thing. Prices change, so read the current price on each listing, or see [our price guide](/guides/scooter-accessories-price-2026).",
+        ],
+      },
+      {
+        heading: "Fitting and care",
+        paragraphs: [
+          "Fitting depends on the part and the scooter. Our [home fitting guide](/guides/how-to-install-a-scooter-guard-at-home) covers the general steps, and a mechanic can fit a guard if you are unsure. To understand what protection a guard gives, read [do crash guards really protect your scooter](/guides/do-crash-guards-really-protect-your-scooter), and to compare finishes read [stainless steel vs coated accessories](/guides/stainless-steel-vs-coated-scooter-accessories).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        answer:
+          "Use the full model name and year on your registration certificate and match it to the listing title. If the listing names several versions, read its fitment notes. If you are still unsure, contact us with your model year and a photo of the mounting area.",
+        question: "How do I know which Honda Activa accessory fits my scooter?",
+      },
+      {
+        answer:
+          "Open the kit listing and compare what it includes with the parts you need. A kit suits you if you want several pieces. A single part suits you if you want one thing, such as a floor mat or a guard.",
+        question: "Should I buy a kit or single parts for my Honda Activa?",
+      },
+      {
+        answer:
+          "Our home fitting guide covers the general steps, and the right method depends on the part and the scooter. If the mounting method is unclear, ask us or a mechanic before you start.",
+        question: "Can I fit these accessories myself?",
       },
     ],
     slug: "honda-activa-accessories-guide",
@@ -69,89 +105,173 @@ export const MODEL_GUIDES: GuideDraft[] = [
   },
   {
     description:
-      "Accessories for the Hero Pleasure and Pleasure Plus: front bumpers, crash guards, rear guards, floor mats and kits, with prices.",
+      "Find the anti-skid mat for the older Hero Pleasure and check the model name and year before ordering.",
     headline: "Hero Pleasure accessories",
     photo: "Pleasure",
     sections: [
       {
         heading: "Pleasure (older model)",
         paragraphs: [
-          "Explore [front mud guard bumper](/products/pleasure-front-mud-guard-bumper), [front crash guard kit](/products/pleasure-front-crash-guard-right-and-left-kit), [rear guard with fitting](/products/pleasure-all-round-guard-with-fitting), [floor mat](/products/pleasure-floor-mat-with-lock-colored) and [accessories kit](/products/pleasure-accessories-kit). Check each page for current pricing and fitment.",
+          "For the older Pleasure we list the [Pleasure anti-skid matting](/products/pleasure-anti-skid-matting). For guards, kits or other parts, [contact us](/contact) with your model year before ordering.",
         ],
       },
       {
         heading: "Pleasure Plus (2025)",
         paragraphs: [
-          "Explore [front mud guard bumper](/products/pleasure-plus-2025-front-mud-guard-bumper), [front crash guard kit](/products/pleasure-plus-2025-front-crash-guard-right-and-left-kit), [rear guard with fitting](/products/pleasure-plus-all-round-guard-with-fitting-2) and [accessories kit](/products/pleasure-plus-2025-accessories-kit). Check each page for current pricing and fitment.",
+          "For the Pleasure Plus (2025), [contact us](/contact) with your model year to ask which parts we can supply before ordering.",
         ],
       },
       {
         heading: "Choose the right version",
         paragraphs: [
-          "The two are different bodies, so check which you ride. Browse [Pleasure](/collections/pleasure) or [Pleasure Plus](/collections/pleasure-plus-accessories) and match the name and year.",
+          "The two are different bodies, so check which you ride. Match the name and year on your registration certificate, and [contact us](/contact) if you are unsure.",
           "If you're replacing a guard, note whether it sits at the front or wraps around the rear. Send a photo showing the old part and where it attaches if the listing is unclear. When comparing a kit with separate parts, check the included pieces on the kit listing.",
         ],
       },
+      {
+        heading: "How to confirm your exact Hero Pleasure model",
+        paragraphs: [
+          "Accessories are made for specific versions, and the Pleasure and Pleasure Plus are not all the same underneath. Read the full model name and year on your registration certificate, then match it to the name in the listing title. Do not rely on the scooter's look alone: a part for one version can sit differently on another.",
+          "If the listing names several versions, check the fitment notes on that page. If it names none, or yours is missing, ask us before ordering and send a photo of the area where the part will fit.",
+        ],
+      },
+      {
+        heading: "Fitting and care",
+        paragraphs: [
+          "Fitting depends on the part and the scooter. Our [home fitting guide](/guides/how-to-install-a-scooter-guard-at-home) covers the general steps, and a mechanic can fit a guard if you are unsure. To understand what protection a guard gives, read [do crash guards really protect your scooter](/guides/do-crash-guards-really-protect-your-scooter), and to compare finishes read [stainless steel vs coated accessories](/guides/stainless-steel-vs-coated-scooter-accessories).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        answer:
+          "Use the full model name and year on your registration certificate and match it to the listing title. If the listing names several versions, read its fitment notes. If you are still unsure, contact us with your model year and a photo of the mounting area.",
+        question: "How do I know which Hero Pleasure accessory fits my scooter?",
+      },
+      {
+        answer:
+          "Our home fitting guide covers the general steps, and the right method depends on the part and the scooter. If the mounting method is unclear, ask us or a mechanic before you start.",
+        question: "Can I fit these accessories myself?",
+      },
     ],
     slug: "hero-pleasure-accessories-guide",
-    summary: "Parts and prices for the Hero Pleasure and Pleasure Plus.",
+    summary: "Check your Hero Pleasure version and find the mat for the older model.",
     title: "Hero Pleasure accessories guide: protection for the Pleasure and Pleasure Plus",
     seoTitle: "Hero Pleasure and Pleasure Plus accessories guide",
   },
   {
     description:
-      "Accessories for the TVS Jupiter BS6 and Jupiter 113 Next Gen: front bumpers, side crash guards, rear guards and kits, with prices.",
+      "Browse accessories for the TVS Jupiter 113 Next Gen and Jupiter 125, and check fitment before buying for a Jupiter BS6.",
     headline: "TVS Jupiter accessories",
     photo: "Jupiter",
     sections: [
       {
         heading: "Jupiter BS6",
         paragraphs: [
-          "Explore [front mud guard bumper](/products/jupiter-bs6-front-mud-guard-bumper), [front crash guard kit](/products/jupiter-bs6-front-crash-guard-right-and-left-kit), [rear guard with fitting](/products/jupiter-bs6-all-round-guard-with-fitting) and [accessories kit](/products/jupiter-bs6-accessories-kit). Check each page for current pricing and fitment.",
+          "For the Jupiter BS6, [contact us](/contact) with your model year to ask which parts we can supply. Our current Jupiter listings are for the 113 Next Gen and the 125, so do not assume those parts fit a BS6.",
         ],
       },
       {
         heading: "Jupiter 113 Next Gen",
         paragraphs: [
-          "Explore [front mud guard bumper](/products/jupiter-113-next-gen-fornt-mud-guard-bumper), [side crash guard kit](/products/jupiter-113-next-gen-side-crash-guard-right-and-left-kit), [rear guard with fitting](/products/jupiter-113-next-gen-all-round-guard-with-fitting) and [accessories kit](/products/jupiter-113-next-gen-accessories-kit). Check each page for current pricing and fitment.",
+          "Compare the [bumper](/products/jupiter-113-bumper), the [crash guard](/products/jupiter-113-crash-guard), the [footrest](/products/jupiter-113-footrest), the [anti-skid matting](/products/jupiter-113-anti-skid-matting), the [fitting kit](/products/jupiter-113-fitting-kit) and the [accessories kit](/products/jupiter-113-accessories-kit). Check each listing for current pricing and fitment.",
         ],
       },
       {
         heading: "Check the version",
         paragraphs: [
-          "The Jupiter 113 Next Gen has its own parts, so do not order the BS6 ones for it. Open the [Jupiter 113 Next Gen page](/collections/tvs-jupiter-113-next-gen-accessories) if that is yours.",
+          "Open the [Jupiter 113 Next Gen collection](/collections/tvs-jupiter-113-next-gen-accessories) if that is your model. Confirm the version on the listing before ordering.",
           "If your paperwork says Jupiter 125, start with the [Jupiter 125 collection](/collections/tvs-jupiter-125-accessories). The Jupiter name alone does not establish fitment. For a replacement guard, check both the model and the mounting points before ordering.",
         ],
       },
+      {
+        heading: "How to confirm your exact TVS Jupiter model",
+        paragraphs: [
+          "Accessories are made for specific versions, and the Jupiter BS6, Jupiter 113 Next Gen and Jupiter 125 are not all the same underneath. Read the full model name and year on your registration certificate, then match it to the name in the listing title. Do not rely on the scooter's look alone: a part for one version can sit differently on another.",
+          "If the listing names several versions, check the fitment notes on that page. If it names none, or yours is missing, ask us before ordering and send a photo of the area where the part will fit.",
+        ],
+      },
+      {
+        heading: "Buying a kit or single parts",
+        paragraphs: [
+          "For the TVS Jupiter, decide first what you want to protect or change. A kit groups several parts under one listing, so open it and compare what it includes with your list. A single guard, mat or footrest makes sense if you only need one thing. Prices change, so read the current price on each listing, or see [our price guide](/guides/scooter-accessories-price-2026).",
+        ],
+      },
+      {
+        heading: "Fitting and care",
+        paragraphs: [
+          "Fitting depends on the part and the scooter. Our [home fitting guide](/guides/how-to-install-a-scooter-guard-at-home) covers the general steps, and a mechanic can fit a guard if you are unsure. To understand what protection a guard gives, read [do crash guards really protect your scooter](/guides/do-crash-guards-really-protect-your-scooter), and to compare finishes read [stainless steel vs coated accessories](/guides/stainless-steel-vs-coated-scooter-accessories).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        answer:
+          "Use the full model name and year on your registration certificate and match it to the listing title. If the listing names several versions, read its fitment notes. If you are still unsure, contact us with your model year and a photo of the mounting area.",
+        question: "How do I know which TVS Jupiter accessory fits my scooter?",
+      },
+      {
+        answer:
+          "Open the kit listing and compare what it includes with the parts you need. A kit suits you if you want several pieces. A single part suits you if you want one thing, such as a floor mat or a guard.",
+        question: "Should I buy a kit or single parts for my TVS Jupiter?",
+      },
+      {
+        answer:
+          "Our home fitting guide covers the general steps, and the right method depends on the part and the scooter. If the mounting method is unclear, ask us or a mechanic before you start.",
+        question: "Can I fit these accessories myself?",
+      },
     ],
     slug: "tvs-jupiter-accessories-guide",
-    summary: "Parts and prices for the Jupiter BS6 and the Jupiter 113 Next Gen.",
-    title: "TVS Jupiter accessories: what fits the BS6 and the 113 Next Gen",
-    seoTitle: "TVS Jupiter accessories for the BS6 and 113 Next Gen",
+    summary: "Parts for the Jupiter 113 Next Gen and Jupiter 125, plus fitment advice for the BS6.",
+    title: "TVS Jupiter accessories: check your model and fitment",
+    seoTitle: "TVS Jupiter Accessories and Fitment Guide",
   },
   {
     description:
-      "Accessories for the Suzuki Avenis BS6: front bumper, side crash guard kit with front guard, rear guard, floor mat and kit, with prices.",
+      "How to check your Suzuki Avenis BS6 model and what to send when asking about accessory availability and fitment.",
     headline: "Suzuki Avenis accessories",
     photo: "Avenis",
     sections: [
       {
-        heading: "What is made for the Avenis BS6",
+        heading: "Check availability for the Avenis BS6",
         paragraphs: [
-          "Explore [front mud guard bumper](/products/avenis-front-mud-guard-bumper), [floor mat](/products/avenis-floor-mat), [side crash guard kit with front guard and fitting clamp](/products/avenis-side-crash-guard-kit-and-avenis-front-guard-with-fitting-clamp) and [rear guard with fitting](/products/avenis-all-round-guard). Check each page for current pricing and fitment.",
+          "We do not currently list Avenis parts online. [Contact us](/contact) with your model year and a photo of the area you want to cover, and we will say what we can supply.",
         ],
       },
       {
-        heading: "The full kit",
+        heading: "How to confirm your exact Suzuki Avenis model",
         paragraphs: [
-          "If you only want to cover the floorboard, start with the floor mat. If you're shopping for guards, decide which area you want to cover: the front mudguard, the sides or the rear. Compare the parts you need with the [Avenis accessories kit](/products/avenis-accessories-kit) before buying extras.",
-          "Check that the listing names the Suzuki Avenis BS6. If it's unclear whether the mounting hardware you need is included, send us your model year and a photo of the area where the part will fit before you order.",
+          "Accessories are made for specific versions, and the Avenis are not all the same underneath. Read the full model name and year on your registration certificate, then match it to the name in the listing title. Do not rely on the scooter's look alone: a part for one version can sit differently on another.",
+          "If the listing names several versions, check the fitment notes on that page. If it names none, or yours is missing, ask us before ordering and send a photo of the area where the part will fit.",
+        ],
+      },
+      {
+        heading: "Fitting and care",
+        paragraphs: [
+          "Fitting depends on the part and the scooter. Our [home fitting guide](/guides/how-to-install-a-scooter-guard-at-home) covers the general steps, and a mechanic can fit a guard if you are unsure. To understand what protection a guard gives, read [do crash guards really protect your scooter](/guides/do-crash-guards-really-protect-your-scooter), and to compare finishes read [stainless steel vs coated accessories](/guides/stainless-steel-vs-coated-scooter-accessories).",
         ],
       },
     ],
+    faqs: [
+      {
+        answer:
+          "Use the full model name and year on your registration certificate and match it to the listing title. If the listing names several versions, read its fitment notes. If you are still unsure, contact us with your model year and a photo of the mounting area.",
+        question: "How do I know which Suzuki Avenis accessory fits my scooter?",
+      },
+      {
+        answer:
+          "There are currently no Avenis parts listed in our online store. Contact us with the model year and a photo of the fitting area to ask about availability.",
+        question: "Can I order Suzuki Avenis parts online?",
+      },
+      {
+        answer:
+          "Our home fitting guide covers the general steps, and the right method depends on the part and the scooter. If the mounting method is unclear, ask us or a mechanic before you start.",
+        question: "Can I fit these accessories myself?",
+      },
+    ],
     slug: "suzuki-avenis-accessories-guide",
-    summary: "Compare guards, a floor mat and the accessories kit for the Suzuki Avenis BS6.",
-    title: "Suzuki Avenis BS6 accessories: guards, mat and kit",
+    summary: "What to check before asking about Suzuki Avenis BS6 accessory availability.",
+    title: "Suzuki Avenis BS6 accessories: availability and fitment",
   },
   {
     description:
@@ -162,13 +282,13 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "Chetak C2501",
         paragraphs: [
-          "Explore [front mud guard bumper](/products/chetak-c2501-front-mud-guard-bumper), [side crash guard kit](/products/chetak-c2501-side-crash-guard-right-and-left-kit), [rear guard with jali](/products/chetak-c2501-all-round-guard-with-jali), [accessories kit](/products/chetak-c2501-accessories-kit) and [C2501 page](/collections/bajaj-chetak-c2501-accessories). Check each page for current pricing and fitment.",
+          "Compare the [25 series accessories kit](/products/chetak-25-series-accessories-kit), the [crash guard](/products/chetak-2501-crash-guard), the [footrest](/products/chetak-2501-footrest), the [bumper for Chetak 2501, 3501, Access and iQube](/products/bumper-for-chetak-2501-chetak-3501-access-iqube), the [anti-skid matting](/products/chetak-2501-anti-skid-matting) and the [seat cover](/products/chetak-2501-seat-cover). Check each listing for current pricing and fitment.",
         ],
       },
       {
         heading: "Chetak 2901, 2902, 2903, 3501 and 3001",
         paragraphs: [
-          "Explore [side crash guard kit](/products/chetak-side-crash-guard-right-and-left-kit), [front mud guard bumper](/products/chetak-front-mud-guard-bumper), [rear guard with jali](/products/chetak-all-round-guard-with-jali), [centre stand](/products/chetak-centre-stand) and [coloured floor mats](/products/chetak-floor-mat-colored). Check each page for current pricing and fitment.",
+          "Compare the [35 series accessories kit](/products/chetak-35-series-accessories-kit), the [crash guard](/products/chetak-3501-crash-guard), the [footrest](/products/chetak-3501-footrest), the [7D matting](/products/chetak-7d-matting) and the [seat cover](/products/chetak-seat-cover). Check each listing for current pricing and fitment.",
         ],
       },
       {
@@ -178,6 +298,42 @@ export const MODEL_GUIDES: GuideDraft[] = [
           "Use the model number before choosing the finish. If you're ordering a rear guard, include a photo of the rear body panel and attachment area when you ask about fitment. If you also want the front or side parts, compare the kit contents with your list before ordering them separately.",
         ],
       },
+      {
+        heading: "How to confirm your exact Bajaj Chetak model",
+        paragraphs: [
+          "Accessories are made for specific versions, and the Chetak 25 series, 35 series and black-finish models are not all the same underneath. Read the full model name and year on your registration certificate, then match it to the name in the listing title. Do not rely on the scooter's look alone: a part for one version can sit differently on another.",
+          "If the listing names several versions, check the fitment notes on that page. If it names none, or yours is missing, ask us before ordering and send a photo of the area where the part will fit.",
+        ],
+      },
+      {
+        heading: "Buying a kit or single parts",
+        paragraphs: [
+          "For the Bajaj Chetak, decide first what you want to protect or change. A kit groups several parts under one listing, so open it and compare what it includes with your list. A single guard, mat or footrest makes sense if you only need one thing. Prices change, so read the current price on each listing, or see [our price guide](/guides/scooter-accessories-price-2026).",
+        ],
+      },
+      {
+        heading: "Fitting and care",
+        paragraphs: [
+          "Fitting depends on the part and the scooter. Our [home fitting guide](/guides/how-to-install-a-scooter-guard-at-home) covers the general steps, and a mechanic can fit a guard if you are unsure. To understand what protection a guard gives, read [do crash guards really protect your scooter](/guides/do-crash-guards-really-protect-your-scooter), and to compare finishes read [stainless steel vs coated accessories](/guides/stainless-steel-vs-coated-scooter-accessories).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        answer:
+          "Use the full model name and year on your registration certificate and match it to the listing title. If the listing names several versions, read its fitment notes. If you are still unsure, contact us with your model year and a photo of the mounting area.",
+        question: "How do I know which Bajaj Chetak accessory fits my scooter?",
+      },
+      {
+        answer:
+          "Open the kit listing and compare what it includes with the parts you need. A kit suits you if you want several pieces. A single part suits you if you want one thing, such as a floor mat or a guard.",
+        question: "Should I buy a kit or single parts for my Bajaj Chetak?",
+      },
+      {
+        answer:
+          "Our home fitting guide covers the general steps, and the right method depends on the part and the scooter. If the mounting method is unclear, ask us or a mechanic before you start.",
+        question: "Can I fit these accessories myself?",
+      },
     ],
     slug: "bajaj-chetak-accessories-guide",
     summary: "Parts and prices for the Chetak C2501 and the earlier Chetak models.",
@@ -185,20 +341,20 @@ export const MODEL_GUIDES: GuideDraft[] = [
   },
   {
     description:
-      "Accessories for electric scooters: the Ola S1 and Vida VX2, with front and rear guards, crash guards and kits, and their prices.",
+      "Find Ola anti-skid matting and learn what to check before asking about accessory availability for the Ola S1 or Vida VX2.",
     headline: "Electric scooter accessories",
     photo: "Ola",
     sections: [
       {
         heading: "Ola S1",
         paragraphs: [
-          "Explore [front crash guard right and left kit](/products/ola-electric-front-crash-guard-right-and-left-kit), [rear guard with fitting](/products/ola-electric-all-round-guard-with-fitting) and [accessories kit](/products/ola-electric-accessories-kit). Check each page for current pricing and fitment.",
+          "We list the [Ola anti-skid matting](/products/ola-anti-skid-matting). For guards or a kit, [contact us](/contact) with your model year before ordering.",
         ],
       },
       {
         heading: "Vida VX2",
         paragraphs: [
-          "Explore [front mud guard bumper](/products/vida-vx2-front-mud-guard-bumper), [rear guard with fitting](/products/vida-vx2-rear-guard-with-fitting), [crashbar with front guard](/products/vida-vx2-crashbar-with-front-guard) and [accessories kit](/products/vida-vx2-accessories-kit). Check each page for current pricing and fitment.",
+          "We do not currently list Vida VX2 parts online. [Contact us](/contact) with your model year and a photo of the area you want to cover, and we will say what we can supply.",
         ],
       },
       {
@@ -207,10 +363,40 @@ export const MODEL_GUIDES: GuideDraft[] = [
           "Check the listing for your exact scooter version and the finish currently offered. If you only need to replace one guard, compare the individual part with the kit contents. Ask whether fitting hardware is included if the product page doesn't say.",
         ],
       },
+      {
+        heading: "How to confirm your exact Ola S1 and Vida VX2 model",
+        paragraphs: [
+          "Accessories are made for specific versions, and the Ola S1 and Vida VX2 are not all the same underneath. Read the full model name and year on your registration certificate, then match it to the name in the listing title. Do not rely on the scooter's look alone: a part for one version can sit differently on another.",
+          "If the listing names several versions, check the fitment notes on that page. If it names none, or yours is missing, ask us before ordering and send a photo of the area where the part will fit.",
+        ],
+      },
+      {
+        heading: "Fitting and care",
+        paragraphs: [
+          "Fitting depends on the part and the scooter. Our [home fitting guide](/guides/how-to-install-a-scooter-guard-at-home) covers the general steps, and a mechanic can fit a guard if you are unsure. To understand what protection a guard gives, read [do crash guards really protect your scooter](/guides/do-crash-guards-really-protect-your-scooter), and to compare finishes read [stainless steel vs coated accessories](/guides/stainless-steel-vs-coated-scooter-accessories).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        answer:
+          "Use the full model name and year on your registration certificate and match it to the listing title. If the listing names several versions, read its fitment notes. If you are still unsure, contact us with your model year and a photo of the mounting area.",
+        question: "How do I know which Ola S1 and Vida VX2 accessory fits my scooter?",
+      },
+      {
+        answer:
+          "The online store lists Ola anti-skid matting. Contact us with your exact model and year if you need a guard, kit or Vida VX2 accessory.",
+        question: "Which Ola S1 and Vida VX2 accessories are listed online?",
+      },
+      {
+        answer:
+          "Our home fitting guide covers the general steps, and the right method depends on the part and the scooter. If the mounting method is unclear, ask us or a mechanic before you start.",
+        question: "Can I fit these accessories myself?",
+      },
     ],
     slug: "ola-s1-vida-vx2-accessories-guide",
-    summary: "Parts and prices for the Ola S1 and the Vida VX2.",
-    title: "Ola S1 and Vida VX2 accessories: guards and kits for electric scooters",
-    seoTitle: "Ola S1 and Vida VX2 accessories: guards and kits",
+    summary: "Ola matting, plus how to check availability and fitment for the Ola S1 or Vida VX2.",
+    title: "Ola S1 and Vida VX2 accessories: availability and fitment",
+    seoTitle: "Ola S1 and Vida VX2 Accessories and Fitment",
   },
 ];

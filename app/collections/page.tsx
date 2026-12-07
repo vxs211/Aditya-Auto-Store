@@ -107,6 +107,23 @@ export default async function CollectionsPage() {
             </section>
           );
         })}
+
+        <section className="mx-auto grid max-w-3xl gap-4">
+          <h2 className="font-heading text-h3">How to find the right accessory for your scooter</h2>
+          <p className="text-body text-pretty text-muted-foreground">
+            We make footrests, bumpers, crash guards, floor matting and seat covers in our own
+            factory, and have done so since 2006. Parts are listed by brand and model because a
+            guard or mat made for one scooter usually does not fit another. Choose your brand
+            above, then your model, to see the parts made for it.
+          </p>
+          <p className="text-body text-pretty text-muted-foreground">
+            Use the full model name and year on your registration certificate. Honda Activa, TVS
+            Jupiter, Suzuki Access and Burgman, Bajaj Chetak and Yamaha Fascino each have several
+            versions, and each version has its own page. If you cannot tell which one you ride, read
+            our <Link className="underline underline-offset-4" href="/guides/find-accessories-for-your-scooter">fitment guide</Link> or{" "}
+            <Link className="underline underline-offset-4" href="/contact">contact us</Link> with a photo of the area where the part will fit.
+          </p>
+        </section>
       </Container>
     </Page>
   );

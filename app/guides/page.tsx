@@ -43,6 +43,12 @@ export default function GuidesPage() {
             Guides to choosing, fitting and looking after scooter accessories, from the people who
             make them.
           </p>
+          <p className="max-w-2xl text-body text-pretty text-muted-foreground">
+            New to scooter accessories? Start with what to buy first, then read the guide for your
+            scooter: Honda Activa, TVS Jupiter, Suzuki Avenis, Bajaj Chetak, Hero Pleasure and Ola
+            S1 each have one. Other guides cover how guards are fitted, how materials compare, what
+            accessories cost and how to look after them in the monsoon.
+          </p>
         </Container>
       </section>
 

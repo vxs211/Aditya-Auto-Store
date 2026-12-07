@@ -2,6 +2,7 @@ import { type ReactNode, Suspense } from "react";
 
 import { CollectionViewedTracker } from "@/components/analytics/trackers";
 import { BrowseResultsFallback } from "@/components/collections/browse";
+import { CollectionGuide } from "@/components/collections/collection-guide";
 import { CollectionBrowseFrame } from "@/components/collections/collection-browse-provider";
 import { CollectionShopHeader } from "@/components/collections/collection-header";
 import { CollectionFiltersSkeleton } from "@/components/collections/filters";
@@ -53,6 +54,7 @@ export function CollectionLayout({
               />
               {children}
             </CollectionBrowseFrame>
+            <CollectionGuide handle={handle} />
           </Sections>
         </Container>
       </Page>

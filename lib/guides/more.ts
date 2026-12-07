@@ -152,7 +152,7 @@ export const MORE_GUIDES: GuideDraft[] = [
       {
         heading: "Kit or single parts",
         paragraphs: [
-          "Compare the current prices of the floor mat, side crash guard kit, front mud guard bumper and rear guard with the [Activa 6G Accessories Kit](/products/activa-6g-accessories-kit). Check the kit's page for what it includes.",
+          "Compare the current prices of the matting, crash guard, bumper and footrest with the [Activa 6G Accessories Kit](/products/activa-6g-accessories-kit). Check the kit's page for what it includes.",
         ],
       },
       {
@@ -279,13 +279,13 @@ export const MORE_GUIDES: GuideDraft[] = [
       {
         heading: "The all-round set",
         paragraphs: [
-          "Add a rear guard with fitting, and the scooter is covered front, sides and back. For the Activa 6G that means the [front mud guard bumper](/products/activa-6g-front-mud-guard-bumper), the [side crash guard kit](/products/activa-6g-side-crash-guard-right-and-left-kit) and the [rear guard](/products/activa-6g-all-round-guard-with-fitting).",
+          "Add a rear guard with fitting, and the scooter is covered front, sides and back. For the Activa 6G, the [bumper](/products/bumper-for-activa-6g-activa-125) and the [crash guard](/products/activa-6g-crash-guard) cover the front and sides. Ask us about rear guards for your model.",
         ],
       },
       {
         heading: "Add a floor mat",
         paragraphs: [
-          "A [floor mat](/products/activa-6g-floor-mat) can help keep the floor clean. Check its page for current pricing and fitment.",
+          "A floor mat can help keep the floor clean. The Activa 6G has [anti-skid matting](/products/activa-6g-anti-skid-matting) and other finishes. Check each page for current pricing and fitment.",
         ],
       },
       {
@@ -425,6 +425,39 @@ export const MORE_GUIDES: GuideDraft[] = [
         paragraphs: [
           "Rinse off mud and wipe the guards dry, paying attention to areas around brackets where water can collect. If the floor mat is removable, lift it and dry the floorboard underneath before refitting it. If a guard shifts or rattles, have the mounting checked before riding.",
         ],
+      },
+      {
+        heading: "Before the rains: a quick check",
+        paragraphs: [
+          "Look over every guard, footrest and bracket before the season starts. Check that bolts are tight, that nothing rattles, and that any plated or painted surface is intact. A chip in the finish is where water gets in first, so deal with it early or ask us about a replacement part.",
+        ],
+        steps: [
+          "Rinse mud off the guards and brackets with plain water.",
+          "Wipe every part dry, including the underside where water collects.",
+          "Lift a removable floor mat and dry the floorboard beneath it.",
+          "Check that each bolt is tight and nothing moves or rattles.",
+          "If a part is damaged or loose, have it checked before you ride.",
+        ],
+      },
+      {
+        heading: "Finishes and materials",
+        paragraphs: [
+          "Plated, coated and stainless finishes behave differently in the wet. [Stainless steel vs coated scooter accessories](/guides/stainless-steel-vs-coated-scooter-accessories) explains the differences, and each product page lists its material. If it does not, ask us before ordering.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        answer: "Rinse off mud with plain water, wipe the guards and brackets dry, and dry the floorboard under a removable mat. Do this after wet rides rather than leaving water to sit around the brackets.",
+        question: "How do I look after scooter accessories in the monsoon?",
+      },
+      {
+        answer: "Chipped plating or paint is where rust starts, because water and mud sit where parts meet the body. Check these areas before the rains and after wet rides.",
+        question: "Where does rust usually start?",
+      },
+      {
+        answer: "Materials vary by product. Check the product details, or contact us to confirm the material before you order.",
+        question: "Which material should I choose for wet weather?",
       },
     ],
     slug: "keep-your-scooter-safe-this-monsoon",

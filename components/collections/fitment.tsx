@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
+import { CollectionGuide } from "@/components/collections/collection-guide";
 import { CollectionBrowseFrame } from "@/components/collections/collection-browse-provider";
 import { ModelCard } from "@/components/collections/model-card";
 import { BreadcrumbSchema } from "@/components/schema/breadcrumb-schema";
@@ -114,6 +115,7 @@ export function FitmentLayout({ children, collection, fitment, productCount }: F
             </CollectionBrowseFrame>
           )}
           {body && <ContentCard body={body} title={heading} />}
+          <CollectionGuide handle={handle} />
           {isModelPage && (
             <p className="mx-auto max-w-3xl text-center text-body text-muted-foreground">
               Check the product details against your scooter&apos;s model, generation and year. If

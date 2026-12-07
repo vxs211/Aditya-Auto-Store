@@ -111,6 +111,12 @@ export default function ContactPage() {
             <p className="max-w-xl text-body text-pretty text-muted-foreground">
               Message us about a part, a fitment, or a bulk order, and we will get back to you.
             </p>
+            <p className="max-w-2xl text-body text-pretty text-muted-foreground">
+              To check fitment, send your scooter&apos;s full model name, the year, and a photo of
+              the area where the part will fit. For an existing order, include the order number from
+              your confirmation. For a bulk or dealer order, tell us the parts and quantities you
+              need.
+            </p>
           </div>
           {(whatsapp || telHref) && (
             <div className="flex flex-wrap justify-center gap-3">

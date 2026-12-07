@@ -108,6 +108,10 @@ The report flagged 40 URLs. The ten flagged guide articles now include more spec
 
 The other seven pages are the collection and guide indexes, All Products, Best Sellers, Contact, FAQ, and Track Order. Keep those pages concise unless a specific customer need is missing. Recheck the report after the revised copy is live and the affected URLs have been recrawled.
 
+## Broken catalog links in buying guides
+
+The model guides now use current storefront links and describe availability separately for older or unlisted models. A live crawl confirmed 53 former guide destinations returned HTTP 404. Those paths are absent from the local storefront source. The 38 product and collection URLs still linked directly by the guides all returned HTTP 200 on production. Confirm the retired links are absent from the rendered production guides after deploying.
+
 ## Change log
 
 | Date       | Change or observation                                                                                                 | Verification                                                                                                                                                                                                       | Remaining work                                                                                                                                |
