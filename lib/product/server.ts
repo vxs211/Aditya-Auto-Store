@@ -2,11 +2,17 @@ import type { ProductRecommendationIntent } from "@shopify/hydrogen/storefront-a
 import { cacheLife, cacheTag } from "next/cache";
 
 import type { CommerceLocale } from "@/lib/config/types";
-import type { ProductCard, ProductDetails, ProductPage } from "@/lib/product/types";
+import type {
+  ProductCard,
+  ProductDetails,
+  ProductPage,
+  ProductSchemaFacts,
+} from "@/lib/product/types";
 import { getNumericShopifyId } from "@/lib/shopify/id/server";
 import {
   fetchProduct,
   fetchProductRecommendations,
+  fetchProductSchemaFacts,
   fetchSearchIndexProducts,
 } from "@/lib/shopify/operations/products/server";
 import type { SearchIndexProductsParams } from "@/lib/shopify/operations/products/types";
@@ -30,6 +36,19 @@ export async function getProduct(params: {
   const product = await fetchProduct(params);
   if (product) tagProducts([product]);
   return product;
+}
+
+export async function getProductSchemaFacts(params: {
+  handle: string;
+  locale?: CommerceLocale;
+}): Promise<ProductSchemaFacts | undefined> {
+  "use cache: remote";
+  cacheLife("max");
+  cacheTag("products", `product-${params.handle}`);
+
+  const facts = await fetchProductSchemaFacts(params);
+  if (facts) tagProducts([facts]);
+  return facts;
 }
 
 // Cursor-paginated browse reads stay uncached in lib/collections/server.ts; this serves fixed grids only.

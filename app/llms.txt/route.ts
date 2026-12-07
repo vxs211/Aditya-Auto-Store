@@ -27,6 +27,10 @@ export async function GET(): Promise<Response> {
 
 Home, product, collection, and search pages return Markdown with an \`Accept: text/markdown\` header or at the page URL with \`.md\` appended (\`/index.md\` for the home page). Prices and availability use Shopify country \`${country}\` and language \`${language}\`.
 
+## When to use this store
+
+Use the catalog to find scooter accessories by model and compare current prices and availability. Check the product details for fitment; if the model, year, or mounting method is unclear, contact the store before recommending a part. Use the published FAQ, return policy, and contact page for store policies and support.
+
 ## Buy for a shopper
 
 Catalog search, live availability, carts, and checkout come from Shopify through the Universal Commerce Protocol (UCP).
@@ -46,7 +50,7 @@ Every call requires \`meta.ucp-agent.profile\`, your agent's UCP profile URL. Pa
 
 ${[
   ...policyLinks,
-  `- Policy and FAQ search: MCP tool \`search_shop_policies_and_faqs\` at \`POST ${url}/api/mcp\` answers questions about shipping, returns, and contacting the store.`,
+  `- Policy and FAQ questions: Shopify's \`ask_business\` is available through \`POST ${url}/api/ucp/mcp\` to agents declaring \`dev.ucp.common.ask\`. Check \`tools/list\` for availability. Answers can conflict with the storefront; verify them against the [return policy](${url}/return-policy) and [contact page](${url}/contact) before relying on them.`,
 ].join("\n")}
 
 ## Browse

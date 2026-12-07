@@ -13,6 +13,7 @@ import type {
   ProductCard,
   ProductDetails,
   ProductPage,
+  ProductSchemaFacts,
   ProductVariant,
   SelectedOption,
 } from "@/lib/product/types";
@@ -269,6 +270,107 @@ export async function fetchProductWithVariants({
     ...product,
     descriptionHtml: sanitizeShopifyHtml(data.product.descriptionHtml),
     variantsComplete: product.variantsComplete && !response.errors?.length,
+  };
+}
+
+const GET_PRODUCT_SCHEMA_FACTS_QUERY = gql(
+  `#graphql
+  query getProductSchemaFacts($handle: String!, $collectionsAfter: String, $variantsAfter: String, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {
+    product(handle: $handle) {
+      id
+      collections(first: 50, after: $collectionsAfter) {
+        pageInfo {
+          endCursor
+          hasNextPage
+        }
+        nodes {
+          handle
+        }
+      }
+      variants(first: 1, after: $variantsAfter) {
+        pageInfo {
+          endCursor
+          hasNextPage
+        }
+        nodes {
+          title
+          sku
+          availableForSale
+          price {
+            amount
+            currencyCode
+          }
+          selectedOptions {
+            name
+            value
+          }
+          image {
+            url
+          }
+        }
+      }
+    }
+  }
+`,
+);
+
+export async function fetchProductSchemaFacts({
+  handle,
+  locale = shopConfig.localization,
+}: {
+  handle: string;
+  locale?: CommerceLocale;
+}): Promise<ProductSchemaFacts | undefined> {
+  let collectionsAfter: string | undefined;
+  let variantsAfter: string | undefined;
+  let collectionsDone = false;
+  let variantsDone = false;
+  let id: string | undefined;
+  const collectionHandles: string[] = [];
+  const variants: ProductSchemaFacts["variants"] = [];
+
+  while (!collectionsDone || !variantsDone) {
+    const response = await storefront.request(GET_PRODUCT_SCHEMA_FACTS_QUERY, {
+      locale,
+      variables: { collectionsAfter, handle, variantsAfter },
+    });
+    assertStorefrontOk(response, "getProductSchemaFacts");
+    const { product } = response.data;
+    if (!product) return undefined;
+    id = product.id;
+    if (!collectionsDone) {
+      collectionHandles.push(...product.collections.nodes.map((collection) => collection.handle));
+      collectionsDone = !product.collections.pageInfo.hasNextPage;
+      const cursor = product.collections.pageInfo.endCursor;
+      if (!collectionsDone && (!cursor || cursor === collectionsAfter)) {
+        throw new Error("getProductSchemaFacts: invalid collection cursor");
+      }
+      collectionsAfter = cursor ?? undefined;
+    }
+    if (!variantsDone) {
+      variants.push(
+        ...product.variants.nodes.map((variant) => ({
+          title: variant.title,
+          sku: variant.sku ?? null,
+          availableForSale: variant.availableForSale,
+          price: variant.price,
+          selectedOptions: variant.selectedOptions,
+          imageUrl: variant.image?.url ?? null,
+        })),
+      );
+      variantsDone = !product.variants.pageInfo.hasNextPage;
+      const cursor = product.variants.pageInfo.endCursor;
+      if (!variantsDone && (!cursor || cursor === variantsAfter)) {
+        throw new Error("getProductSchemaFacts: invalid variant cursor");
+      }
+      variantsAfter = cursor ?? undefined;
+    }
+  }
+  return {
+    id: id!,
+    collectionHandles,
+    variants,
+    variantsComplete: true,
   };
 }
 

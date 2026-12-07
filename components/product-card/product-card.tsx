@@ -12,7 +12,6 @@ import {
 } from "./components";
 import { ProductImageCarousel } from "./image-carousel";
 import { QuickShop } from "./quick-shop";
-import { ProductCardRating } from "./rating";
 
 export interface ProductCardProps {
   loading?: "eager" | "lazy";
@@ -52,7 +51,6 @@ export function ProductCard({ loading, outOfStockText, product, quickShopText }:
           ) : null}
         </ProductImageCarousel>
         <ProductCardContent>
-          <ProductCardRating productId={product.id} />
           <ProductCardTitle>
             <Link href={href} className="after:absolute after:inset-0">
               {product.title}

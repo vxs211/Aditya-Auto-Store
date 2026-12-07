@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { GoogleReviews } from "@/components/home/google-reviews";
 import {
   BestSellers,
   BlogSection,
@@ -47,7 +46,6 @@ export default function HomePage() {
       <Suspense fallback={null}>
         <WhyAditya />
       </Suspense>
-      <GoogleReviews />
       <Suspense fallback={null}>
         <BlogSection />
       </Suspense>

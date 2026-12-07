@@ -1,6 +1,5 @@
 import type { GuideDraft } from "./index";
 
-// One post per popular model family. Part names and prices are from the store's own catalogue in November 2026.
 export const MODEL_GUIDES: GuideDraft[] = [
   {
     description:
@@ -17,7 +16,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "Activa 3G, 4G and 5G",
         paragraphs: [
-          "The [front mud guard bumper](/products/activa-3g-4g-5g-front-mud-guard-bumper) is ₹600, the [front crash guard kit](/products/activa-3g-4g-5g-front-crash-guard-right-and-left-kit) ₹1,050, the [rear guard with fitting](/products/activa-3g-4g-5g-all-round-guard-with-fitting) ₹1,350 and the [floor mat](/products/activa-5g-floor-mat-with-lock-colored) ₹461. The [accessories kit](/products/activa-3g-4g-5g-accessories-kit) is ₹2,499.",
+          "Explore [front mud guard bumper](/products/activa-3g-4g-5g-front-mud-guard-bumper), [front crash guard kit](/products/activa-3g-4g-5g-front-crash-guard-right-and-left-kit), [rear guard with fitting](/products/activa-3g-4g-5g-all-round-guard-with-fitting), [floor mat](/products/activa-5g-floor-mat-with-lock-colored) and [accessories kit](/products/activa-3g-4g-5g-accessories-kit). Check each page for current pricing and fitment.",
         ],
       },
       {
@@ -29,7 +28,7 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "Activa 125 Next Gen 2025",
         paragraphs: [
-          "The [front mud guard bumper](/products/activa-125-next-gen-2025-front-mud-guard-bumper) is ₹814, the [side crash guard kit](/products/activa-125-next-gen-2025-side-crash-guard-right-and-left-kit) ₹1,401 and the [rear guard with fitting](/products/activa-125-next-gen-2025-all-round-guard-with-fitting) ₹2,092. The [accessories kit](/products/activa-125-next-gen-2025-accessories-kit) is ₹4,128.",
+          "Explore [front mud guard bumper](/products/activa-125-next-gen-2025-front-mud-guard-bumper), [side crash guard kit](/products/activa-125-next-gen-2025-side-crash-guard-right-and-left-kit), [rear guard with fitting](/products/activa-125-next-gen-2025-all-round-guard-with-fitting) and [accessories kit](/products/activa-125-next-gen-2025-accessories-kit). Check each page for current pricing and fitment.",
         ],
       },
     ],
@@ -75,13 +74,13 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "Pleasure (older model)",
         paragraphs: [
-          "The [front mud guard bumper](/products/pleasure-front-mud-guard-bumper) is ₹814, the [front crash guard kit](/products/pleasure-front-crash-guard-right-and-left-kit) ₹1,168, the [rear guard with fitting](/products/pleasure-all-round-guard-with-fitting) ₹1,350 and the [floor mat](/products/pleasure-floor-mat-with-lock-colored) ₹461. The [accessories kit](/products/pleasure-accessories-kit) is ₹2,499.",
+          "Explore [front mud guard bumper](/products/pleasure-front-mud-guard-bumper), [front crash guard kit](/products/pleasure-front-crash-guard-right-and-left-kit), [rear guard with fitting](/products/pleasure-all-round-guard-with-fitting), [floor mat](/products/pleasure-floor-mat-with-lock-colored) and [accessories kit](/products/pleasure-accessories-kit). Check each page for current pricing and fitment.",
         ],
       },
       {
         heading: "Pleasure Plus (2025)",
         paragraphs: [
-          "The [front mud guard bumper](/products/pleasure-plus-2025-front-mud-guard-bumper) is ₹814, the [front crash guard kit](/products/pleasure-plus-2025-front-crash-guard-right-and-left-kit) ₹1,293 and the [rear guard with fitting](/products/pleasure-plus-all-round-guard-with-fitting-2) ₹2,013. The [accessories kit](/products/pleasure-plus-2025-accessories-kit) is ₹4,142.",
+          "Explore [front mud guard bumper](/products/pleasure-plus-2025-front-mud-guard-bumper), [front crash guard kit](/products/pleasure-plus-2025-front-crash-guard-right-and-left-kit), [rear guard with fitting](/products/pleasure-plus-all-round-guard-with-fitting-2) and [accessories kit](/products/pleasure-plus-2025-accessories-kit). Check each page for current pricing and fitment.",
         ],
       },
       {
@@ -104,13 +103,13 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "Jupiter BS6",
         paragraphs: [
-          "The [front mud guard bumper](/products/jupiter-bs6-front-mud-guard-bumper) is ₹814, the [front crash guard kit](/products/jupiter-bs6-front-crash-guard-right-and-left-kit) ₹1,050 and the [rear guard with fitting](/products/jupiter-bs6-all-round-guard-with-fitting) ₹1,256. The [accessories kit](/products/jupiter-bs6-accessories-kit) is ₹3,289.",
+          "Explore [front mud guard bumper](/products/jupiter-bs6-front-mud-guard-bumper), [front crash guard kit](/products/jupiter-bs6-front-crash-guard-right-and-left-kit), [rear guard with fitting](/products/jupiter-bs6-all-round-guard-with-fitting) and [accessories kit](/products/jupiter-bs6-accessories-kit). Check each page for current pricing and fitment.",
         ],
       },
       {
         heading: "Jupiter 113 Next Gen",
         paragraphs: [
-          "The [front mud guard bumper](/products/jupiter-113-next-gen-fornt-mud-guard-bumper) is ₹814, the [side crash guard kit](/products/jupiter-113-next-gen-side-crash-guard-right-and-left-kit) ₹1,612 and the [rear guard with fitting](/products/jupiter-113-next-gen-all-round-guard-with-fitting) ₹1,593. The [accessories kit](/products/jupiter-113-next-gen-accessories-kit) is ₹3,642.",
+          "Explore [front mud guard bumper](/products/jupiter-113-next-gen-fornt-mud-guard-bumper), [side crash guard kit](/products/jupiter-113-next-gen-side-crash-guard-right-and-left-kit), [rear guard with fitting](/products/jupiter-113-next-gen-all-round-guard-with-fitting) and [accessories kit](/products/jupiter-113-next-gen-accessories-kit). Check each page for current pricing and fitment.",
         ],
       },
       {
@@ -133,13 +132,13 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "What is made for the Avenis BS6",
         paragraphs: [
-          "The [front mud guard bumper](/products/avenis-front-mud-guard-bumper) is ₹814 and the [floor mat](/products/avenis-floor-mat) ₹461. The [side crash guard kit with front guard and fitting clamp](/products/avenis-side-crash-guard-kit-and-avenis-front-guard-with-fitting-clamp) is ₹2,196, and the [rear guard with fitting](/products/avenis-all-round-guard) is ₹1,375.",
+          "Explore [front mud guard bumper](/products/avenis-front-mud-guard-bumper), [floor mat](/products/avenis-floor-mat), [side crash guard kit with front guard and fitting clamp](/products/avenis-side-crash-guard-kit-and-avenis-front-guard-with-fitting-clamp) and [rear guard with fitting](/products/avenis-all-round-guard). Check each page for current pricing and fitment.",
         ],
       },
       {
         heading: "The full kit",
         paragraphs: [
-          "The [Avenis accessories kit](/products/avenis-accessories-kit) is ₹3,759. Open its page to see what it includes, and compare with buying the parts one at a time.",
+          "Explore [Avenis accessories kit](/products/avenis-accessories-kit). Check each page for current pricing and fitment.",
         ],
       },
     ],
@@ -156,13 +155,13 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "Chetak C2501",
         paragraphs: [
-          "The [front mud guard bumper](/products/chetak-c2501-front-mud-guard-bumper) is ₹814, the [side crash guard kit](/products/chetak-c2501-side-crash-guard-right-and-left-kit) ₹1,434 and the [rear guard with jali](/products/chetak-c2501-all-round-guard-with-jali) ₹2,053. The [accessories kit](/products/chetak-c2501-accessories-kit) is ₹3,894. A black version of each part is also available on the [C2501 page](/collections/bajaj-chetak-c2501-accessories).",
+          "Explore [front mud guard bumper](/products/chetak-c2501-front-mud-guard-bumper), [side crash guard kit](/products/chetak-c2501-side-crash-guard-right-and-left-kit), [rear guard with jali](/products/chetak-c2501-all-round-guard-with-jali), [accessories kit](/products/chetak-c2501-accessories-kit) and [C2501 page](/collections/bajaj-chetak-c2501-accessories). Check each page for current pricing and fitment.",
         ],
       },
       {
         heading: "Chetak 2901, 2902, 2903, 3501 and 3001",
         paragraphs: [
-          "For these models the [side crash guard kit](/products/chetak-side-crash-guard-right-and-left-kit) is ₹1,165, the [front mud guard bumper](/products/chetak-front-mud-guard-bumper) ₹814 and the [rear guard with jali](/products/chetak-all-round-guard-with-jali) ₹1,861. There is also a [centre stand](/products/chetak-centre-stand) at ₹1,286 and [coloured floor mats](/products/chetak-floor-mat-colored) at ₹461.",
+          "Explore [side crash guard kit](/products/chetak-side-crash-guard-right-and-left-kit), [front mud guard bumper](/products/chetak-front-mud-guard-bumper), [rear guard with jali](/products/chetak-all-round-guard-with-jali), [centre stand](/products/chetak-centre-stand) and [coloured floor mats](/products/chetak-floor-mat-colored). Check each page for current pricing and fitment.",
         ],
       },
       {
@@ -185,13 +184,13 @@ export const MODEL_GUIDES: GuideDraft[] = [
       {
         heading: "Ola S1",
         paragraphs: [
-          "The [front crash guard right and left kit](/products/ola-electric-front-crash-guard-right-and-left-kit) is ₹1,540, the [rear guard with fitting](/products/ola-electric-all-round-guard-with-fitting) ₹2,284 and the [accessories kit](/products/ola-electric-accessories-kit) ₹3,824. A black finish is also listed.",
+          "Explore [front crash guard right and left kit](/products/ola-electric-front-crash-guard-right-and-left-kit), [rear guard with fitting](/products/ola-electric-all-round-guard-with-fitting) and [accessories kit](/products/ola-electric-accessories-kit). Check each page for current pricing and fitment.",
         ],
       },
       {
         heading: "Vida VX2",
         paragraphs: [
-          "The [front mud guard bumper](/products/vida-vx2-front-mud-guard-bumper) is ₹814, the [rear guard with fitting](/products/vida-vx2-rear-guard-with-fitting) ₹1,169 and the [crashbar with front guard](/products/vida-vx2-crashbar-with-front-guard) ₹2,142. The [accessories kit](/products/vida-vx2-accessories-kit) is ₹3,894.",
+          "Explore [front mud guard bumper](/products/vida-vx2-front-mud-guard-bumper), [rear guard with fitting](/products/vida-vx2-rear-guard-with-fitting), [crashbar with front guard](/products/vida-vx2-crashbar-with-front-guard) and [accessories kit](/products/vida-vx2-accessories-kit). Check each page for current pricing and fitment.",
         ],
       },
       {

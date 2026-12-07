@@ -111,6 +111,9 @@ export const HIDDEN_MODEL_HANDLES = new Set([
   "yamaha-new-fascino-2026-accessories",
 ]);
 
+// Old model collections; /return-policy says their accessories cannot be returned, only replaced if defective or damaged in transit.
+export const OLD_MODEL_COLLECTION_HANDLES = new Set(["access-125-old-model-accessories"]);
+
 export function modelDisplayName(title: string, handle: string): string {
   if (handle === "bajaj-chetak-c2501-accessories") return "Bajaj Chetak C25 Series";
   if (handle === "bajaj-chetak-ev-accessories") return "Bajaj Chetak C35 Series";

@@ -66,7 +66,7 @@ const FAQS = [
   },
   {
     answer:
-      "Yes. You can buy a single piece from the store, or order in bulk. For fifty pieces or more, message us for pricing.",
+      "Yes. You can buy a single piece from the store. Contact us with the models and quantities to ask about bulk pricing.",
     question: "Can I buy just one piece, or in bulk?",
   },
   {

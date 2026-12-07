@@ -47,7 +47,11 @@ const HELP = [
     icon: PremiumRulerIcon,
     title: "Which part fits",
   },
-  { body: "Fifty pieces or more. Ask us for pricing.", icon: PremiumBagIcon, title: "Bulk orders" },
+  {
+    body: "Contact us with your models and quantities for pricing.",
+    icon: PremiumBagIcon,
+    title: "Bulk orders",
+  },
   {
     body: "Questions about an order you have placed.",
     icon: PremiumUserCheckIcon,

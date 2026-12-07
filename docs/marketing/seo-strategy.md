@@ -1,6 +1,33 @@
 # SEO strategy and progress
 
-Last reviewed: 2026-12-04. Owner: storefront SEO. This is the working record for future SEO work; the older `seo-audit.md` is historical and its recommendations require rechecking against current code and project rules.
+Last reviewed: 2026-12-07. Owner: storefront SEO. This is the working record for future SEO work; the older `seo-audit.md` is historical and its recommendations require rechecking against current code and project rules.
+
+## 2026-12-07: Search Console baseline
+
+- The `https://www.adityaautoaccessories.in/` property's Web report showed 18 impressions, no clicks and average position 5.4 for the populated 2–4 December chart. The AI features report showed two homepage impressions within that total. Volume is too low to assess trends or a complete branded split.
+- The Pages report dated 4 December showed 25 indexed and 12 excluded: ten noindex and two crawled but not indexed (`/contact` and `/products/chetak-ladies-step-heavy-pathak`). The homepage, Activa 6G collection and footrest were indexed; the Activa guide was discovered but not indexed. The guide is linked from `/guides` and included in the sitemap; assess additional links without changing the protected design.
+- Google selected the Activa collection's `.in` URL despite the old 4 December crawl declaring a Vercel canonical; the live response now declares the `.in` canonical. Monitor a later crawl before changing it.
+- The sitemap index succeeded on 6 December with 177 discovered pages. `/collections/frontpage` is a self-canonical collection titled “Home page”; merchant intent and menu usage remain unverified. Do not remove or redirect it without establishing its role.
+- Fresh missing product, collection and guide URLs returned HTTP 200 with noindex and missing-page content. Cache Components can stream before `notFound()` executes. An early existence check must preserve the error page, Shopify availability, cache boundaries and valid navigation; a safe implementation has not yet been verified.
+- `/__shopify` returned Shopify storefront HTML and appeared once in page-level search impressions. Hydrogen documents `/__shopify/*` as its generic proxy; do not block the proxy without checking the exact root path and integration behavior.
+- Search Console reported no manual actions or security issues, 11 HTTPS URLs and no non-HTTPS URLs, five valid breadcrumbs, and one valid product snippet with optional review and aggregate-rating warnings. Do not invent review data. Core Web Vitals lacked sufficient field data and the Links report was processing. Crawl Stats reported no host problems; these observations do not establish site-wide performance.
+- These are dated production and Search Console observations, not deployed fixes. Recheck indexing and canonical after a later crawl, and repeat performance measurements when sufficient data is available.
+
+## 2026-12-06: privacy metadata and crawl follow-up
+
+- Locally set a unique privacy-policy meta description based on the published policy. The local preview returned the new description; this change requires deployment and production verification.
+- The live sitemap audit found 177 URLs returning 200. Subsequent checks of fresh missing product and collection URLs returned 200 with noindex to both browser-like and Googlebot user agents; previously requested missing URLs returned 404 to both. Responses vary by request or cache state. Next.js Cache Components can start streaming before the existence check, so a routing-only fix that preserves the existing error page and valid flows remains unverified and was not applied.
+- `/collections/frontpage` remains in the sitemap: its role in customer flows has not been established. Verify its intended use before excluding it.
+- Typecheck and changed-file formatting passed. Repository-wide lint reported existing formatting issues in unrelated files; revisit that baseline separately.
+
+## 2026-12-06: indexing, domains and link baseline
+
+- Production apex URLs for `/collections/activa-6g`, `/guides/how-to-install-a-scooter-guard-at-home` and `/products/activa-6g-footrest?utm_source=seo-audit` returned 308 redirects to the same www paths, retaining the product query string.
+- Production and local HTML include links from the homepage to `/collections/honda`, from Honda to `/collections/activa-6g`, and from Activa to `/products/activa-6g-footrest?Step+Type=Without+Step`. Those destinations returned 200 on both hosts. HTTP checks do not verify visual interactions or product compatibility.
+- The `.com` root redirected to `https://demo.adityaautoaccessories.com/`; the `.com` `/contactus.php` and `/products.php` returned 200. A LinkedIn business page links to the `.com` and lists the same factory address, evidence of association but not proof of domain control. Dealer use and migration safety are unverified; leave the legacy site, its routes and DNS unchanged.
+- Search Console was not available for a current reading: the existing browser tab initially showed a verification prompt for a differently spelled property, then the correct-property page failed to load. Current index status, Google-selected canonicals, exclusions and search-performance date window, clicks, impressions, position and branded/unbranded breakdown are unavailable, not zero. No indexing requests or dashboard changes were made.
+- Subsequent independent verification on 6 December opened the correct Search Console property's overview: it showed 0 web-search clicks on a chart displaying 2–4 December, but the full reporting window was not established. The detailed Performance report did not load; impressions, position and query/page breakdown remain unavailable. Homepage URL Inspection stayed on “Loading”; current indexing and canonical results for the requested pages remain unverified.
+- The legacy `.com` product page links to `/products.php?parent=25` and `/product_brand.php?catname_id=3`. These demonstrate existing catalog routes but do not establish dealer usage or control of the domain; preserve them pending confirmation.
 
 ## Maintenance
 
@@ -82,3 +109,5 @@ Baseline: Search Console's prior record reports 177 discovered pages, the homepa
 | 2026-12-04 | Added local fallback for empty product metadata; existing local domain default changed to custom domain. | Typecheck passed; lint reported existing warnings and formatting issues elsewhere. Live audit sampled four pages. | Deploy and verify; confirm production environment override and redirects. |
 | 2026-12-04 | Improved homepage search title and removed unsupported guide modification dates. | Typecheck and lint on the changed page files passed; production verification pending. | Maintain genuine guide update dates if available. |
 | 2026-12-04 | Removed outdated Activa 6G guide price comparisons and excluded redirecting legacy URLs from sitemap shards. | Local crawl checked 179 sitemap URLs and 65 guide links; typecheck and sitemap lint passed. | Review remaining fixed guide prices, soft 404s, and rendered metadata. |
+| 2026-12-07 | Missing product, collection, and guide detail URLs return HTTP 404 with the storefront error page. | Local production responses returned 404 and noindex for missing handles, and 200 for valid detail pages. Browser link clicks and a simulated protected lookup passed. | Verify on the deployed domain. |
+| 2026-12-07 | Removed sample review displays, fixed guide prices and unconfirmed bulk quantity claims. | Typecheck and changed-file lint passed; production build completed before the final FAQ and contact copy changes. | Verify product links, fitment, images and merchant facts; check the deployed site and structured data. |

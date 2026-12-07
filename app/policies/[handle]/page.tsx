@@ -30,6 +30,10 @@ export async function generateMetadata({
   const pathname = `/policies/${policy.handle}`;
   return {
     alternates: buildAlternates({ pathname }),
+    ...(policy.handle === "privacy-policy" && {
+      description:
+        "Learn how Aditya Auto Accessories collects, uses and discloses personal information when you visit, shop or contact us.",
+    }),
     openGraph: buildOpenGraph({ title: policy.title, type: "website", url: pathname }),
     title: policy.title,
   };

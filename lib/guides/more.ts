@@ -1,7 +1,6 @@
 import type { GuideDraft } from "./index";
 import { MODEL_GUIDES } from "./models";
 
-// How-to and buying advice. Prices are what the parts cost on this store in November 2026 and can change.
 export const MORE_GUIDES: GuideDraft[] = [
   {
     description:
@@ -121,15 +120,14 @@ export const MORE_GUIDES: GuideDraft[] = [
   },
   {
     description:
-      "How much a scooter accessory costs in 2026: price ranges for bumpers, crash guards, rear guards, floor mats and full kits from our own range.",
+      "Compare scooter accessories and find current prices for bumpers, guards, floor mats and kits.",
     faqs: [
       {
-        answer: "Yes. For fifty pieces or more, message us for pricing.",
+        answer: "Contact us with the models and quantities to ask about bulk pricing.",
         question: "Is there a bulk price?",
       },
       {
-        answer:
-          "Prices are those on this store in November 2026. They can change, so check the product page for the current price.",
+        answer: "Prices can change. Check each product page for the current price.",
         question: "Will these prices change?",
       },
     ],
@@ -139,15 +137,15 @@ export const MORE_GUIDES: GuideDraft[] = [
       {
         heading: "What to expect to pay",
         paragraphs: [
-          "These are the prices of our own parts on this store in November 2026. Most single parts fall in a narrow band, and the model decides where in the band yours sits.",
-          "Front mud guard bumpers are ₹814 for most models, and start at ₹600. Side or front crash guard kits run from ₹857 to ₹2,196, with half costing ₹1,400 or less. Rear guards with fitting cost ₹1,050 to ₹2,284. Floor mats are ₹416 to ₹461. Leg guards run from ₹718 to ₹1,364.",
-          "Full accessories kits cost ₹2,499 to ₹6,000, and most sit between ₹3,500 and ₹3,900.",
+          "Prices vary by product and model. Check the product page for current pricing.",
+          "Browse [all products](/collections/all) for current prices on bumpers, guards, mats and footrests.",
+          "Check each accessories kit page for its current price and contents.",
         ],
       },
       {
         heading: "Why the same part costs different amounts",
         paragraphs: [
-          "A part is shaped to one scooter, so a larger or more complex scooter needs more steel and more fittings. A rear guard for the Activa 3G, 4G or 5G is ₹1,350, while the one for the Activa 125 Next Gen 2025 is ₹2,092.",
+          "Prices vary by part, model and fittings. Compare the current prices shown on each product page.",
         ],
       },
       {
@@ -159,12 +157,12 @@ export const MORE_GUIDES: GuideDraft[] = [
       {
         heading: "Buying in bulk",
         paragraphs: [
-          "If you are a dealer or fit out several scooters, fifty pieces or more can be priced separately. [Message us](/contact) with the models and quantities.",
+          "If you are a dealer or fit out several scooters, [message us](/contact) with the models and quantities for pricing.",
         ],
       },
     ],
     slug: "scooter-accessories-price-2026",
-    summary: "Real price ranges for bumpers, guards, mats and kits from our range.",
+    summary: "How to compare current prices for bumpers, guards, mats and kits.",
     title: "Scooter accessories prices in 2026: what to expect to pay",
   },
   {
@@ -176,7 +174,7 @@ export const MORE_GUIDES: GuideDraft[] = [
       {
         heading: "Start with the front",
         paragraphs: [
-          "The front of a scooter takes the most knocks in traffic and in tight parking. A front mud guard bumper is the smallest, most useful first part, and for most models it costs ₹814.",
+          "A front mud guard bumper is one option for the front of a scooter. Check the product page to confirm fitment and current pricing.",
         ],
       },
       {
@@ -188,7 +186,7 @@ export const MORE_GUIDES: GuideDraft[] = [
       {
         heading: "A floor mat for daily use",
         paragraphs: [
-          "A floor mat keeps the floor clean and is the cheapest part on the list: ₹461 for most models, in colour.",
+          "A floor mat can help keep the floor clean. Check the product page for available colours and current pricing.",
         ],
       },
       {
@@ -257,7 +255,7 @@ export const MORE_GUIDES: GuideDraft[] = [
       {
         heading: "Packing and bulk orders",
         paragraphs: [
-          "Parts are packed in non woven and plastic bags. A standard bundle holds 20 sets of three. If you want fifty pieces or more, [message us](/contact) for pricing.",
+          "For bulk orders, [message us](/contact) to confirm packaging, quantities and pricing.",
         ],
       },
     ],
@@ -286,7 +284,7 @@ export const MORE_GUIDES: GuideDraft[] = [
       {
         heading: "Add a floor mat",
         paragraphs: [
-          "A [floor mat](/products/activa-6g-floor-mat) does not protect the body, but it keeps the floor clean, and at ₹461 it completes a daily-use set.",
+          "A [floor mat](/products/activa-6g-floor-mat) can help keep the floor clean. Check its page for current pricing and fitment.",
         ],
       },
       {
@@ -356,7 +354,7 @@ export const MORE_GUIDES: GuideDraft[] = [
       {
         heading: "What we make",
         paragraphs: [
-          "Our footrests include the [TVS Orbiter footrest with fitting](/products/tvs-orbiter-footrest-with-fitting-black) at ₹2,089 and the [FZ footrest](/products/fz-ver-4-0-ver-3-0-fz-x-footrest) at ₹922. Leg guards include the [Honda Shine 100 leg guard](/products/honda-shine-100-leg-guard) and the [Unicorn leg guard](/products/unicorn-leg-guard) at ₹718 each, and the [FZ leg guard](/products/fz-ver-4-0-ver-3-0-fz-x-leg-guard) at ₹1,364.",
+          "Explore [footrests and leg guards](/collections/all), and check each product page for current prices and fitment.",
           "Check the model name and year before you order, as with all our parts.",
         ],
       },
@@ -415,13 +413,13 @@ export const MORE_GUIDES: GuideDraft[] = [
       {
         heading: "Why stainless steel helps",
         paragraphs: [
-          "Our parts are Jindal 202 stainless steel, the same metal through its thickness, with high resistance to heat and chemicals. A scratch does not open the way for rust the way it can on a coating.",
+          "Materials vary by product. Check the product details or contact us to confirm the material before ordering.",
         ],
       },
       {
         heading: "Simple habits",
         paragraphs: [
-          "Rinse off mud, wipe the guards dry, and check that bolts are still firm after wet rides. A floor mat keeps water and dirt off the floor, and at ₹461 for most models it is the cheapest upgrade.",
+          "Rinse off mud, wipe the guards dry, and check that bolts are still firm after wet rides. Check product pages for current floor mat prices.",
         ],
       },
     ],

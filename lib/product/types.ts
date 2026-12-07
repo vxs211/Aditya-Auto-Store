@@ -197,6 +197,22 @@ export interface SelectedOption {
   value: string;
 }
 
+/** Every variant and collection of a product, for its Schema.org data. */
+export interface ProductSchemaFacts {
+  collectionHandles: string[];
+  id: string;
+  variants: Array<{
+    availableForSale: boolean;
+    imageUrl: string | null;
+    price: Money;
+    selectedOptions: SelectedOption[];
+    sku: string | null;
+    title: string;
+  }>;
+  /** False when the product has more variants than one request returns. */
+  variantsComplete: boolean;
+}
+
 export interface Category {
   ancestors: Category[];
   id: string;
